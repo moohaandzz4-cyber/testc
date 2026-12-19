@@ -1,0 +1,73 @@
+/* ============================================================
+   الطلب السريع — زر عايم (مستطيل "طلب سريع" -> دايرة بصورة بعد 3 ثواني) + نافذة الاختيارات
+   ============================================================ */
+.vt-qo-root { position: fixed; right: 16px; bottom: 92px; z-index: 55; direction: rtl; font-family: inherit; }
+.vt-qo-root[hidden] { display: none; }
+.vt-qo-fab {
+  position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  width: 138px; height: 48px; border: 1px solid var(--glass-border); border-radius: 16px; padding: 0;
+  color: #fff; background: var(--glass-bg); cursor: pointer; font: inherit;
+  box-shadow: 0 8px 22px rgba(90,20,24,.28), inset 0 1px 0 var(--glass-highlight);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  transition: width .45s cubic-bezier(.22, 1, .36, 1), height .45s cubic-bezier(.22, 1, .36, 1), border-radius .45s cubic-bezier(.22, 1, .36, 1), transform .16s ease;
+  animation: vtQoIn .5s cubic-bezier(.22, 1, .36, 1) both;
+}
+.vt-qo-fab:active { transform: scale(.94); }
+.vt-qo-fab.is-circle { width: 50px; height: 50px; border-radius: 50%; }
+.vt-qo-text { display: flex; flex-direction: column; align-items: center; line-height: 1.15; white-space: nowrap; transition: opacity .25s ease, transform .35s ease; }
+.vt-qo-text b { font-size: .95rem; font-weight: 900; }
+.vt-qo-text small { font-size: .7rem; font-weight: 700; opacity: .9; letter-spacing: .02em; }
+.vt-qo-img { position: absolute; width: 26px; height: 26px; object-fit: contain; opacity: 0; transform: scale(.4) rotate(-20deg); transition: opacity .3s ease .12s, transform .45s cubic-bezier(.34, 1.56, .64, 1) .12s; pointer-events: none; }
+.vt-qo-fab.is-circle .vt-qo-text { opacity: 0; transform: scale(.6); position: absolute; }
+.vt-qo-fab.is-circle .vt-qo-img { opacity: 1; transform: scale(1) rotate(0); }
+@keyframes vtQoIn { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
+
+/* النافذة */
+.vt-qo-modal { position: fixed; inset: 0; z-index: 75; display: none; direction: rtl; }
+.vt-qo-modal.open { display: block; }
+.vt-qo-overlay { position: absolute; inset: 0; background: rgba(30,6,8,.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: vtFadeIn .25s ease both; }
+.vt-qo-sheet {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(380px, 90vw); max-height: 80vh; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-soft, var(--line)); border-radius: 26px;
+  box-shadow: 0 24px 60px rgba(30,6,8,.4); animation: vtQoPop .35s cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes vtQoPop { from { opacity: 0; transform: translate(-50%, -46%) scale(.94); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+.vt-qo-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line-soft, var(--line)); }
+.vt-qo-title { flex: 1; min-width: 0; }
+.vt-qo-title b { display: block; font-size: 1.05rem; font-weight: 900; }
+.vt-qo-title small { display: block; color: var(--muted); font-size: .76rem; margin-top: 2px; }
+.vt-qo-icon-btn { flex-shrink: 0; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface-2); color: var(--ink); font-size: 1rem; cursor: pointer; display: grid; place-items: center; }
+.vt-qo-body { padding: 12px 14px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 9px; }
+.vt-qo-opt {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: start; padding: 11px 12px;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface-2); color: var(--ink); cursor: pointer; font: inherit;
+  transition: transform .18s ease, border-color .18s ease;
+}
+.vt-qo-opt:active { transform: scale(.98); }
+.vt-qo-opt:hover { border-color: var(--accent); }
+.vt-qo-opt.is-off { opacity: .55; }
+.vt-qo-opt-ico { flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 1.5rem; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent-2) 22%, transparent)); }
+.vt-qo-opt-txt { flex: 1; min-width: 0; }
+.vt-qo-opt-txt b { display: block; font-size: .95rem; font-weight: 800; }
+.vt-qo-opt-txt small { display: block; color: var(--muted); font-size: .76rem; margin-top: 2px; }
+.vt-qo-chev { color: var(--muted); font-size: 1.1rem; }
+[dir="ltr"] .vt-qo-chev, html[lang="en"] .vt-qo-chev { transform: scaleX(-1); }
+.vt-qo-empty { text-align: center; color: var(--muted); padding: 22px 8px; font-size: .9rem; }
+
+/* معاينة المنتجات */
+.vt-qo-item { display: flex; align-items: center; gap: 11px; padding: 9px; border: 1px solid var(--line-soft, var(--line)); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow-sm, none); animation: vtQoItem .35s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes vtQoItem { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.vt-qo-item img { flex-shrink: 0; width: 58px; height: 58px; border-radius: 14px; object-fit: cover; background: var(--surface-2); }
+.vt-qo-item-txt { flex: 1; min-width: 0; }
+.vt-qo-item-txt b { display: block; font-size: .9rem; font-weight: 800; line-height: 1.35; }
+.vt-qo-item-txt small { display: block; color: var(--muted); font-size: .74rem; margin-top: 2px; line-height: 1.4; }
+.vt-qo-item-price { flex-shrink: 0; font-weight: 900; font-size: .88rem; color: var(--accent); white-space: nowrap; }
+.vt-qo-foot { padding: 12px 14px 14px; border-top: 1px solid var(--line-soft, var(--line)); display: flex; flex-direction: column; gap: 8px; }
+.vt-qo-total { display: flex; justify-content: space-between; font-weight: 900; font-size: .98rem; }
+.vt-qo-foot .glass-btn { width: 100%; padding: 12px 16px; font-size: .95rem; }
+.vt-qo-reroll { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 999px; padding: 9px 14px; font: inherit; font-weight: 800; font-size: .86rem; cursor: pointer; }
+.vt-qo-reroll:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .vt-qo-fab, .vt-qo-sheet, .vt-qo-item, .vt-qo-overlay { animation: none; } .vt-qo-fab, .vt-qo-text, .vt-qo-img { transition: none; } }
+
+[dir="ltr"] .vt-qo-head [data-qo="back"], html[lang="en"] .vt-qo-head [data-qo="back"] { transform: scaleX(-1); }

@@ -1,0 +1,227 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function mail() {
+      return signedIn() ? request.auth.token.get('email', '') : '';
+    }
+
+    function isOwner() {
+      return mail() == 'khaled@mohand.local';
+    }
+
+    function branchAdminMail(b) {
+      return exists(/databases/$(database)/documents/branchConfigs/$(b))
+        ? get(/databases/$(database)/documents/branchConfigs/$(b)).data.get('authEmail', '')
+        : '';
+    }
+
+    function isBranchAdmin(b) {
+      return isOwner()
+        || (mail() != '' && (
+              mail() == branchAdminMail(b)
+              || (b == '5' && mail() == 'user@mohand.local')
+           ));
+    }
+
+    function isStaff() {
+      return isOwner()
+        || mail() == 'user@mohand.local'
+        || (mail() != '' && exists(/databases/$(database)/documents/staff/$(mail())));
+    }
+
+    function isNum(v) {
+      return v is int || v is float;
+    }
+
+    function validNewOrder(b) {
+      let d = request.resource.data;
+      return d.keys().size() <= 40
+        && d.get('branchId', b) == b
+        && d.get('progress', 0) == 0
+        && d.get('seen', false) == false
+        && d.get('decision', 'pending') == 'pending'
+        && d.get('receivedByCustomer', false) == false
+        && isNum(d.get('total', 0)) && d.get('total', 0) >= 0
+        && (!('items' in d) || (d.items is list && d.items.size() <= 100))
+        && signedIn()
+        && d.get('guestUid', '') == request.auth.uid
+        && d.get('customerUid', null) in [null, request.auth.uid]
+        && isNum(d.get('createdAt', 0));
+    }
+
+    function ownsDoc(d) {
+      return !('guestUid' in d)
+        || (signedIn() && (d.guestUid == request.auth.uid || d.get('customerUid', null) == request.auth.uid));
+    }
+
+    function chatAccess(b, chatId) {
+      return isBranchAdmin(b)
+        || ownsDoc(get(/databases/$(database)/documents/branches/$(b)/chats/$(chatId)).data);
+    }
+
+    function onlyKeys(allowed) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowed);
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /branchConfigs/{branchId} {
+      allow read: if true;
+      allow create, delete: if isOwner();
+      allow update: if isOwner()
+        || (isBranchAdmin(branchId)
+            && request.resource.data.get('authEmail', '') == resource.data.get('authEmail', ''));
+    }
+
+    match /siteAssets/{key} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /paymentMethods/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /staff/{email} {
+      allow read: if isOwner();
+      allow write: if isOwner();
+    }
+
+    match /counters/{id} {
+      allow read: if true;
+      allow write: if isStaff();
+      allow create: if id == 'global'
+        && request.resource.data.keys().hasOnly(['next'])
+        && request.resource.data.next == 844;
+      allow update: if id == 'global'
+        && request.resource.data.keys().hasOnly(['next'])
+        && request.resource.data.next == resource.data.next + 1;
+    }
+
+    match /reviews/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['name', 'stars', 'comment', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1
+        && request.resource.data.stars <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 1000
+        && isNum(request.resource.data.createdAt);
+      allow update, delete: if isStaff();
+    }
+
+    match /customers/{uid} {
+      allow get: if isStaff() || (signedIn() && request.auth.uid == uid);
+      allow list: if isStaff();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'email', 'provider', 'createdAt'])
+        && request.resource.data.get('name', '') is string
+        && request.resource.data.get('name', '').size() <= 80;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'email', 'provider', 'createdAt']);
+      allow delete: if isOwner();
+
+      match /orders/{orderId} {
+        allow read: if isStaff() || (signedIn() && request.auth.uid == uid);
+        allow create: if isStaff()
+          || (signedIn() && request.auth.uid == uid
+              && request.resource.data.get('customerUid', null) == uid
+              && validNewOrder(request.resource.data.get('branchId', '')));
+        allow update: if isStaff()
+          || (signedIn() && request.auth.uid == uid && onlyKeys(['receivedByCustomer']));
+        allow delete: if isStaff();
+      }
+
+      match /favorites/{productId} {
+        allow read, write: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
+    match /branches/{branchId} {
+      allow read: if true;
+      allow create, delete: if isOwner();
+      allow update: if isBranchAdmin(branchId);
+
+      match /orders/{orderId} {
+        allow get: if isBranchAdmin(branchId) || ownsDoc(resource.data);
+        allow list: if isBranchAdmin(branchId);
+        allow create: if isBranchAdmin(branchId) || validNewOrder(branchId);
+        allow update: if isBranchAdmin(branchId)
+          || (onlyKeys(['receivedByCustomer'])
+              && request.resource.data.receivedByCustomer == true
+              && resource.data.get('progress', 0) == 100
+              && ownsDoc(resource.data));
+        allow delete: if isBranchAdmin(branchId);
+      }
+
+      match /chats/{chatId} {
+        allow get: if isBranchAdmin(branchId) || ownsDoc(resource.data);
+        allow list: if isBranchAdmin(branchId);
+        allow create: if isBranchAdmin(branchId)
+          || (signedIn()
+              && request.resource.data.get('guestUid', '') == request.auth.uid
+              && request.resource.data.keys().hasOnly(['name', 'phone', 'status', 'createdAt', 'lastMessageAt', 'lastMessageText', 'lastSender', 'unreadForAdmin', 'unreadForCustomer', 'guestUid'])
+              && request.resource.data.status == 'open'
+              && request.resource.data.lastSender == 'customer'
+              && request.resource.data.name is string
+              && request.resource.data.name.size() <= 80
+              && request.resource.data.phone is string
+              && request.resource.data.phone.size() <= 30);
+        allow update: if isBranchAdmin(branchId)
+          || (ownsDoc(resource.data)
+              && onlyKeys(['lastMessageAt', 'lastMessageText', 'lastSender', 'unreadForAdmin', 'unreadForCustomer', 'typingCustomerAt', 'lastSeenByCustomerAt'])
+              && request.resource.data.get('lastSender', 'customer') == 'customer'
+              && request.resource.data.get('lastMessageText', '').size() <= 2000);
+        allow delete: if isBranchAdmin(branchId);
+
+        match /messages/{messageId} {
+          allow read: if chatAccess(branchId, chatId);
+          allow create: if isBranchAdmin(branchId)
+            || (chatAccess(branchId, chatId)
+                && request.resource.data.keys().hasOnly(['sender', 'text', 'createdAt'])
+                && request.resource.data.sender == 'customer'
+                && request.resource.data.text is string
+                && request.resource.data.text.size() <= 2000
+                && isNum(request.resource.data.createdAt));
+          allow update: if isBranchAdmin(branchId);
+          allow delete: if isBranchAdmin(branchId);
+        }
+      }
+
+      match /messages/{messageId} {
+        allow read: if true;
+        allow write: if isBranchAdmin(branchId);
+      }
+
+      match /presence/{sessionId} {
+        allow read: if isBranchAdmin(branchId);
+        allow create, update: if request.resource.data.keys().hasOnly(['updatedAt'])
+          && isNum(request.resource.data.updatedAt);
+        allow delete: if true;
+      }
+
+      match /fcmTokens/{token} {
+        allow read, delete: if isBranchAdmin(branchId);
+        allow create, update: if request.resource.data.keys().hasOnly(['token', 'updatedAt', 'ua'])
+          && request.resource.data.token == token
+          && request.resource.data.get('ua', '').size() <= 400;
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

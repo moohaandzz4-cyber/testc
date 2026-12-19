@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>C Rancho | Great Food, Great Quality</title>
+<meta name="theme-color" content="#0f9b4a" />
+
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://c-rancho.pages.dev" />
+<meta property="og:title" content="C Rancho | Great Food, Great Quality" />
+<meta property="og:description" content="C Rancho Fast Food | كريب وبرجر 🍔" />
+<meta property="og:image" content="https://c-rancho.pages.dev/images/link-preview.jpg" />
+<meta property="og:image:width" content="1672" />
+<meta property="og:image:height" content="941" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="C Rancho | Great Food, Great Quality" />
+<meta name="twitter:description" content="C Rancho Fast Food | كريب وبرجر 🍔" />
+<meta name="twitter:image" content="https://c-rancho.pages.dev/images/link-preview.jpg" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="images/icons/icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="C Rancho" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/premium.css" />
+<link rel="stylesheet" href="css/voice-motion.css" />
+<link rel="stylesheet" href="css/quick-order.css?v=13" />
+<link rel="stylesheet" href="css/home.css?v=28" />
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("vitwar_theme");
+      var forced = null;
+      try {
+        var sc = JSON.parse(localStorage.getItem("vitwar_site_cfg_v1") || "null");
+        var cm = sc && sc.site && sc.site.colorMode;
+        if (cm === "dark" || cm === "light") { forced = cm; document.documentElement.className += " forced-theme"; }
+      } catch (e2) {}
+      var theme = forced || saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+  
+  <div id="branchSelectScreen" class="branch-select-screen">
+    <div class="branch-hero">
+      <img class="branch-hero-bg" alt="" aria-hidden="true" />
+      <div class="branch-hero-framed">
+        <img class="branch-hero-img" alt="C Rancho" />
+        <div class="branch-hero-frame"></div>
+      </div>
+      <script>
+      // صورة/فيديو الواجهة: بتتحدد من إعدادات المالك (من الكاش) قبل ما أي حاجة تتحمل —
+      // لو الواجهة فيديو، صورة الواجهة مبتتحملش خالص
+      (function () {
+        var h = null;
+        try { var c = JSON.parse(localStorage.getItem("vitwar_site_cfg_v1") || "null"); h = c && c.site && c.site.hero; } catch (e) {}
+        h = h || {};
+        var bg = document.querySelector(".branch-hero-bg"), fr = document.querySelector(".branch-hero-img");
+        if (bg) {
+          var b = h.bgSource === "url" && h.bgUrl ? h.bgUrl : h.bgSource === "file" ? "" : "images/branch-hero-bg.jpg";
+          if (b) bg.setAttribute("src", b);
+        }
+        if (fr) {
+          if (h.frontType === "video") {
+            var v = document.createElement("video");
+            v.className = "branch-hero-img"; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+            v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("autoplay", "");
+            v.setAttribute("src", h.frontSource === "url" && h.frontUrl ? h.frontUrl : h.frontSource === "file" ? "" : "images/branch-hero.mp4");
+            if (!v.getAttribute("src")) v.removeAttribute("src");
+            fr.parentNode.replaceChild(v, fr);
+          } else {
+            var f = h.frontSource === "url" && h.frontUrl ? h.frontUrl : h.frontSource === "file" ? "" : "images/branch-hero.jpg";
+            if (f) fr.setAttribute("src", f);
+          }
+        }
+      })();
+    </script>
+      <div class="branch-hero-content">
+        <button class="branch-hero-brand tap-fx" id="branchRatingBtn" type="button">
+          <span class="branch-hero-brand-text">
+            <span class="branch-hero-brand-name">C Rancho</span>
+            <span class="branch-hero-rating-badge" id="ratingBadge" style="display:none">
+              <span class="rating-star">✩</span>
+              <span id="ratingAvgText">0</span>
+              <span class="rating-dot">·</span>
+              <span id="ratingCountText">0</span>
+              <span data-i18n="reviewsBadgeWord">reviews</span>
+            </span>
+          </span>
+        </button>
+        <h2 class="branch-hero-name" data-i18n="branchSelectTitle">اختيار الفرع</h2>
+        <span class="branch-hero-underline"></span>
+        <p class="branch-hero-desc" data-i18n="branchSelectHint">اختار أقرب فرع ليك</p>
+        <div class="branch-options" id="branchOptions"></div>
+      </div>
+    </div>
+
+    <div class="branch-login-box" id="branchLoginBox">
+      <img src="images/icons/branch-login-animation.gif" class="branch-login-box-gif" alt="" />
+      <div class="branch-login-box-text">
+        <p class="branch-login-box-title" id="branchLoginBoxTitle" data-i18n="branchLoginBoxTitle">سجّل دخولك الأول</p>
+        <p class="branch-login-box-sub" id="branchLoginBoxSub" data-i18n="branchLoginBoxSub">لازم تسجل دخول عشان تطلب أو تكتب تقييم</p>
+      </div>
+      <div class="branch-login-box-actions" id="branchLoginBoxActions">
+        <button class="glass-btn tap-fx branch-login-box-btn" id="branchLoginBoxSignInBtn" data-i18n="signInLoginLabel">Sign in / Login</button>
+      </div>
+    </div>
+
+    <div class="branch-about">
+      <p class="branch-about-label" data-i18n="aboutUsLabel">About us</p>
+      <div class="about-extras" id="aboutExtrasHero"></div>
+      <div class="branch-about-text" id="branchAboutBody">
+<p>سي رانشو فاست فود مطعم متخصص في الكريب والبرجر. بنقدملك وجبات سريعة بطعم حقيقي وجودة تفتكرها من أول لقمة.</p>
+
+<p>عندنا برجر لحم مشوي بحجمين (150 و200 جرام)، وكريب فراخ ولحم بحشوات متنوعة، وميكس كريب بتركيبات مميزة، وبطاطس مقرمشة بأكتر من صوص.</p>
+
+<p>بنختار مكوناتنا بعناية ونحضّر كل طلب لحظة بلحظة علشان يوصلك سخن وطازج، وبنهتم بسرعة الخدمة وبأدق التفاصيل.</p>
+
+<p>تلاقينا في التجمع الخامس، الحي الثاني، مول كرنفال. أهلاً بيك في سي رانشو... Great Food, Great Quality.</p>
+      </div>
+      <div class="branch-about-signoff">see you soon! ✨</div>
+    </div>
+  </div>
+
+  <div id="siteWrap" style="display:none">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-cta">
+          <button type="button" class="branch-badge tap-fx" id="branchBadge" aria-label="تغيير الفرع"></button>
+          <button type="button" class="order-now-btn tap-fx" id="orderNowBtn" data-i18n="orderNowBtn">اطلب دلوقتي</button>
+          <span class="header-tagline" data-i18n="headerTagline">Great Food, Great Quality</span>
+        </div>
+        <div class="header-actions">
+          <button class="glass-icon-btn tap-fx" id="headerSupportChatBtn" title="تواصل مع الدعم" data-i18n-title="browseSupport"><img class="emoji-gif" src="images/icons/emoji-chat.gif" alt="💬" /></button>
+          <button class="glass-icon-btn tap-fx" id="browseMenuBtn" title="القائمة" data-i18n-title="menuTooltip">☰</button>
+          <div class="lang-switch tap-fx" id="langSwitch" title="اللغة / Language">
+            <span class="lang-globe"><img class="emoji-gif" src="images/icons/emoji-globe.gif" alt="🌐" /></span>
+            <span class="lang-code" data-lang="en" id="langCodeEn">EN</span>
+            <span class="lang-dot">·</span>
+            <span class="lang-code" data-lang="ar" id="langCodeAr">ع</span>
+          </div>
+        </div>
+        <div class="brand">
+          <img src="images/logo-wide.png" alt="C Rancho" />
+          <span class="brand-name">C Rancho</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="home-hero" id="homeHero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-kicker" data-i18n="heroKicker">C Rancho</span>
+            <h1 class="hero-title" data-i18n="heroTitle">طعم تفتكره من أول لقمة</h1>
+            <p class="hero-desc" data-i18n="heroDesc">برجر لحم مشوي وكريب بحشوات متنوعة، وبنحضّر كل طلب لحظة بلحظة علشان يوصلك سخن وطازج.</p>
+            <div class="hero-actions">
+              <button type="button" class="hero-cta tap-fx" id="heroOrderBtn" data-i18n="orderNowBtn">اطلب دلوقتي</button>
+              <button type="button" class="hero-secondary tap-fx" id="heroReviewsBtn" data-i18n="heroReviewsBtn">آراء العملاء</button>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="images/branch-hero.jpg" alt="C Rancho" width="1344" height="756" fetchpriority="high" decoding="async" />
+          </div>
+        </div>
+      </section>
+
+      <section class="home-offers container" id="homeOffers" style="display:none">
+        <div class="home-section-head">
+          <h2 data-i18n="homeOffersTitle">العروض والوجبات</h2>
+          <button type="button" class="home-link-btn tap-fx" id="homeOffersAllBtn" data-i18n="homeSeeAll">عرض الكل</button>
+        </div>
+        <div class="home-offers-row" id="homeOffersRow"></div>
+      </section>
+
+      <div class="container" id="menuAnchor">
+        <div class="home-section-head menu-head">
+          <h2 data-i18n="homeMenuTitle">المنيو</h2>
+        </div>
+        <div class="status-strip" id="statusStrip" style="display:none"></div>
+        <div class="categories-bar" id="categoriesBar"></div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+
+      <section class="home-why container" id="homeWhy">
+        <div class="home-section-head"><h2 data-i18n="whyTitle">لماذا تختار C Rancho؟</h2></div>
+        <div class="why-grid">
+          <div class="why-card"><span class="why-ico">🔥</span><h3 data-i18n="why1t">طازج لحظة بلحظة</h3><p data-i18n="why1d">بنحضّر كل طلب بعد ما تطلبه علشان يوصلك سخن.</p></div>
+          <div class="why-card"><span class="why-ico">🍔</span><h3 data-i18n="why2t">برجر لحم مشوي</h3><p data-i18n="why2d">بحجمين: 150 و200 جرام.</p></div>
+          <div class="why-card"><span class="why-ico">🌯</span><h3 data-i18n="why3t">كريب بحشوات متنوعة</h3><p data-i18n="why3d">كريب فراخ ولحم وميكس كريب بتركيبات مميزة.</p></div>
+          <div class="why-card"><span class="why-ico">🛵</span><h3 data-i18n="why4t">توصيل أو استلام أو كافيه</h3><p data-i18n="why4d">اختار الطريقة اللي تريحك وقت إتمام الطلب.</p></div>
+        </div>
+      </section>
+
+      <section class="home-reviews container" id="homeReviews" style="display:none">
+        <div class="home-section-head">
+          <h2 data-i18n="homeReviewsTitle">آراء العملاء</h2>
+          <button type="button" class="home-link-btn tap-fx" id="homeReviewsAllBtn" data-i18n="homeSeeAll">عرض الكل</button>
+        </div>
+        <div class="home-reviews-row" id="homeReviewsRow"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="images/logo-wide.png" alt="C Rancho" />
+          <p data-i18n="headerTagline">Great Food, Great Quality</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerBranchTitle">الفرع</h4>
+          <p id="footerBranchName"></p>
+          <p id="footerBranchLoc" class="footer-muted"></p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerLinksTitle">روابط سريعة</h4>
+          <button type="button" class="footer-link" id="footerMenuLink" data-i18n="homeMenuTitle">المنيو</button>
+          <button type="button" class="footer-link" id="footerAboutLink" data-i18n="browseAbout">عننا</button>
+          <button type="button" class="footer-link" id="footerSupportLink" data-i18n="browseSupport">تواصل مع الدعم</button>
+        </div>
+      </div>
+      <div class="container footer-copy" data-i18n="footer">© C Rancho — كل الحقوق محفوظة 2026</div>
+    </footer>
+
+    
+    <div class="cart-fab">
+      <button class="glass-btn tap-fx" id="cartFab">
+        <img class="emoji-gif" src="images/icons/emoji-cart.gif" alt="🛒" />
+        <span data-i18n="cartBtn">السلة</span> <span id="cartCountText">(0)</span>
+      </button>
+    </div>
+
+    
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-overlay" id="cartOverlay"></div>
+      <div class="cart-panel">
+        <div class="admin-header">
+          <h2 style="margin:0" data-i18n="cartTitle">سلتك</h2>
+          <button class="glass-icon-btn tap-fx" id="closeCart">✕</button>
+        </div>
+        <div class="page-body cart-page-body"><div id="cartItems"></div></div>
+        <div class="page-footer-bar">
+          <div class="cart-total-row">
+            <span data-i18n="total">الإجمالي</span>
+            <span id="cartTotal">0 ج.م</span>
+          </div>
+          <button class="glass-btn tap-fx" id="checkoutBtn" style="width:100%" data-i18n="checkoutBtn">إتمام الطلب</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="product-modal" id="productModal">
+      <div class="cart-overlay" id="productModalOverlay"></div>
+      <div class="product-modal-panel">
+        <div class="admin-header">
+          <h2 style="margin:0" data-i18n="productModalTitle">تخصيص الطلب</h2>
+          <button class="glass-icon-btn tap-fx" id="closeProductModal">✕</button>
+        </div>
+        <div class="modal-product-img-wrap" id="modalProductImgWrap">
+          <img id="modalProductImg" class="modal-product-img" onerror="this.src='images/dialoglg.png'" />
+          <span class="modal-offer-name-badge" id="modalOfferNameBadge" style="display:none"></span>
+        </div>
+        <div class="page-body product-page-body">
+        <h3 id="modalProductName" style="margin:10px 0 4px"></h3>
+        <p id="modalProductDesc" class="modal-desc-box"></p>
+
+        <div class="option-box" id="modalOptionBox"></div>
+        </div>
+
+        <div class="page-footer-bar">
+          <div class="cart-total-row">
+            <span data-i18n="total">الإجمالي</span>
+            <span id="modalTotalPrice">0 ج.م</span>
+          </div>
+          <button class="glass-btn tap-fx" id="modalAddToCart" style="width:100%" data-i18n="addToCartBtn">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="product-modal" id="checkoutModal">
+      <div class="cart-overlay" id="checkoutModalOverlay"></div>
+      <div class="product-modal-panel">
+        <div class="admin-header">
+          <h2 style="margin:0" data-i18n="checkoutModalTitle">إتمام الطلب</h2>
+          <button class="glass-icon-btn tap-fx" id="closeCheckoutModal">✕</button>
+        </div>
+
+        <div id="checkoutStep1">
+          <p style="color:var(--muted)" data-i18n="chooseOrderType">اختار طريقة استلام طلبك</p>
+          <div class="order-type-grid">
+            <button class="glass-btn order-type-btn tap-fx" data-order-type="cafe">
+              <span class="order-type-inner">
+                <img class="order-type-icon" src="images/icons/emoji-coffee.gif" alt="☕" />
+                <span class="order-type-caption" data-i18n="orderTypeCafe">كافيه</span>
+              </span>
+            </button>
+            <button class="glass-btn order-type-btn tap-fx" data-order-type="delivery">
+              <span class="order-type-inner">
+                <img class="order-type-icon" src="images/icons/emoji-scooter.gif" alt="🛵" />
+                <span class="order-type-caption" data-i18n="orderTypeDelivery">توصيل</span>
+              </span>
+            </button>
+            <button class="glass-btn order-type-btn tap-fx" data-order-type="pickup">
+              <span class="order-type-inner">
+                <img class="order-type-icon" src="images/icons/emoji-runner.gif" alt="🏃" />
+                <span class="order-type-caption" data-i18n="orderTypePickup">استلام</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div id="checkoutStep2" style="display:none"></div>
+      </div>
+    </div>
+
+    
+    <div class="product-modal attach-addon-modal" id="attachAddonModal">
+      <div class="cart-overlay" id="attachAddonOverlay"></div>
+      <div class="product-modal-panel attach-addon-panel">
+        <div class="admin-header">
+          <h2 style="margin:0" data-i18n="attachAddonTitle">اختار الصنف اللي عايز تضيف له الإضافة</h2>
+          <button class="glass-icon-btn tap-fx" id="closeAttachAddon">✕</button>
+        </div>
+        <p class="attach-addon-addon-name" id="attachAddonAddonName"></p>
+        <p class="attach-addon-hint" data-i18n="attachAddonCartHint">دوس على الصنف اللي عايز تضيف له</p>
+        <div id="attachAddonCartList" class="attach-addon-cart-list"></div>
+      </div>
+    </div>
+
+    
+    <div class="glass-note" id="glassNote"></div>
+
+    
+    <div class="product-modal support-chat-modal" id="supportChatModal">
+      <div class="cart-overlay" id="supportChatOverlay"></div>
+      <div class="product-modal-panel support-chat-panel">
+
+        <div class="support-chat-header">
+          <div class="support-identity">
+            <img src="images/logo-wide.png" class="support-identity-logo" alt="C Rancho" />
+            <span class="support-identity-label" id="supportChatSubtitle">الدعم</span>
+            <img class="verified-badge" src="images/icons/emoji-verified.gif" width="15" height="15" alt="موثّق" />
+          </div>
+          <button class="glass-icon-btn tap-fx" id="closeSupportChat">✕</button>
+        </div>
+
+        
+        <div id="supportChatForm" class="option-box">
+          <div class="variant-group-label" data-i18n="supportFormHint">قبل ما نبدأ، محتاجين بياناتك</div>
+          <div class="field">
+            <label data-i18n="nameLabel">الاسم</label>
+            <input type="text" id="supportFieldName" placeholder="اكتب اسمك" data-i18n-placeholder="namePlaceholder" />
+          </div>
+          <div class="field">
+            <label data-i18n="phoneLabel">رقم الموبايل</label>
+            <input type="tel" id="supportFieldPhone" placeholder="01xxxxxxxxx" maxlength="11" inputmode="numeric" />
+          </div>
+          <p class="error-msg" id="supportFormError"></p>
+          <button class="glass-btn tap-fx" id="startSupportChatBtn" style="width:100%" data-i18n="startChatBtn">ابدأ المحادثة</button>
+        </div>
+
+        
+        <div id="supportChatBody" style="display:none">
+          <div class="support-chat-messages" id="supportChatMessages"></div>
+          <div class="typing-indicator-row" id="supportTypingIndicator" style="display:none">
+            <span class="typing-indicator-bubble"><span></span><span></span><span></span></span>
+          </div>
+          <div class="support-chat-closed-note" id="supportChatClosedNote" style="display:none">
+            <span data-i18n="supportClosedNote">🔒 المحادثة دي اتقفلت من الدعم</span>
+            <button class="glass-btn-secondary glass-btn tap-fx" id="newSupportChatBtn" data-i18n="newChatBtn">بدء محادثة جديدة</button>
+          </div>
+          <div class="support-chat-input-row" id="supportChatInputRow">
+            <input type="text" id="supportChatInput" placeholder="اكتب رسالتك..." data-i18n-placeholder="chatPlaceholder" />
+            <button class="glass-icon-btn tap-fx" id="sendSupportChatBtn">➤</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    
+    <div class="browse-menu-overlay" id="browseMenuOverlay"></div>
+    <div class="browse-menu-panel" id="browseMenuPanel">
+      <div class="browse-menu-header">
+        <div class="vt-brand-pill">
+          <img src="images/logo-wide.png" class="vt-brand-pill-logo" alt="C Rancho" />
+          <span class="vt-brand-pill-name">
+            C Rancho
+            <img class="verified-badge" src="images/icons/emoji-verified.gif" width="14" height="14" alt="موثّق" />
+          </span>
+        </div>
+        <button class="glass-icon-btn tap-fx" id="closeBrowseMenu">✕</button>
+      </div>
+
+      <div class="browse-menu-toprow">
+        <span class="browse-label" data-i18n="browseLabel">Browse</span>
+        <button class="theme-pill tap-fx" id="browseThemeToggle">
+          <span class="theme-pill-icon" id="browseThemeIcon"><img class="emoji-gif" id="browseThemeIconImg" src="images/icons/emoji-moon.gif" alt="🌙" /></span>
+          <span class="theme-pill-text" id="browseThemeText">Dark Mode</span>
+        </button>
+      </div>
+
+      <div class="browse-menu-items">
+        <button class="browse-menu-item tap-fx" id="browseLangBtn">
+          <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-globe.gif" alt="🌐" /></span>
+          <span data-i18n="browseLang">اللغة / Language</span>
+          <span class="browse-menu-item-value" id="browseLangValue">AR</span>
+        </button>
+        <button class="browse-menu-item tap-fx" id="browseSupportBtn">
+          <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-chat.gif" alt="💬" /></span>
+          <span data-i18n="browseSupport">تواصل مع الدعم</span>
+        </button>
+        <button class="browse-menu-item tap-fx" id="browseMessagesBtn">
+          <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-bell.gif" alt="🔔" /></span>
+          <span data-i18n="browseMessages">الرسائل</span>
+          <span class="browse-menu-item-badge" id="browseMessagesBadge" style="display:none"></span>
+        </button>
+        <button class="browse-menu-item tap-fx" id="browseLocationBtn">
+          <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-pin.gif" alt="📍" /></span>
+          <span data-i18n="browseLocation">العنوان</span>
+        </button>
+        <button class="browse-menu-item tap-fx" id="browseReviewsBtn">
+          <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-star.gif" alt="⭐" /></span>
+          <span data-i18n="reviewsModalTitle">التقييمات</span>
+        </button>
+        <button class="browse-menu-item tap-fx" id="browseInstallBtn">
+          <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-phone.gif" alt="📲" /></span>
+          <span data-i18n="browseInstall">تثبيت التطبيق</span>
+        </button>
+        <button class="browse-menu-item tap-fx" id="browseAboutBtn">
+          <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-info.gif" alt="ℹ️" /></span>
+          <span data-i18n="browseAbout">عننا</span>
+        </button>
+        <button class="browse-menu-item tap-fx" id="browseChangeBranchBtn">
+          <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-branch.gif" alt="🏬" /></span>
+          <span data-i18n="browseChangeBranch">تغيير الفرع</span>
+        </button>
+
+        <div class="browse-account-box">
+          <span class="browse-account-box-text" data-i18n="yourAccountLabel">حسابك</span>
+        </div>
+        <div class="browse-account-group">
+          <button class="browse-menu-item tap-fx" id="browseGoogleAuthBtn">
+            <img class="browse-menu-item-icon browse-menu-item-icon-gif" id="browseGoogleAuthIcon" src="images/icons/login-animation.gif" alt="" />
+            <span data-i18n="browseGoogleSignIn" id="browseGoogleAuthLabel">تسجيل الدخول بواسطة Google</span>
+          </button>
+          <button class="browse-menu-item tap-fx" id="browseFavoritesBtn">
+            <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-star.gif" alt="❤️" /></span>
+            <span data-i18n="browseFavorites">المفضلة</span>
+          </button>
+          <button class="browse-menu-item tap-fx" id="browseMyOrdersBtn">
+            <span class="browse-menu-item-icon"><img class="browse-menu-item-icon-emoji-gif" src="images/icons/emoji-bell.gif" alt="🧾" /></span>
+            <span data-i18n="browseMyOrders">طلباتي</span>
+            <span class="browse-menu-item-badge" id="browseMyOrdersBadge" style="display:none"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    
+
+    
+    <div class="product-modal about-us-modal" id="aboutUsModal">
+      <div class="cart-overlay" id="aboutUsOverlay"></div>
+
+      <div class="product-modal-panel about-us-panel">
+
+        <button class="glass-icon-btn tap-fx about-us-close" id="closeAboutUs">✕</button>
+
+        <div class="about-us-top">
+          <div class="vt-brand-pill">
+            <img src="images/logo-wide.png" class="vt-brand-pill-logo" alt="C Rancho" />
+            <span class="vt-brand-pill-name">
+              C Rancho
+              <img class="verified-badge" src="images/icons/emoji-verified.gif" width="14" height="14" alt="موثّق" />
+            </span>
+          </div>
+          <div class="about-us-heading" data-i18n="aboutSubtitle">من نحن</div>
+        </div>
+
+        <div class="about-us-body" id="aboutUsBody">
+<p>سي رانشو فاست فود مطعم متخصص في الكريب والبرجر. بنقدملك وجبات سريعة بطعم حقيقي وجودة تفتكرها من أول لقمة.</p>
+
+<p>عندنا برجر لحم مشوي بحجمين (150 و200 جرام)، وكريب فراخ ولحم بحشوات متنوعة، وميكس كريب بتركيبات مميزة، وبطاطس مقرمشة بأكتر من صوص.</p>
+
+<p>بنختار مكوناتنا بعناية ونحضّر كل طلب لحظة بلحظة علشان يوصلك سخن وطازج، وبنهتم بسرعة الخدمة وبأدق التفاصيل.</p>
+
+<p>تلاقينا في التجمع الخامس، الحي الثاني، مول كرنفال. أهلاً بيك في سي رانشو... Great Food, Great Quality.</p>
+        </div>
+
+        <div class="about-extras" id="aboutExtrasModal"></div>
+        <div class="about-us-signoff">see you soon! ❤✨</div>
+      </div>
+    </div>
+
+    
+    <div class="product-modal about-us-modal location-modal" id="locationModal">
+      <div class="cart-overlay" id="locationModalOverlay"></div>
+      <div class="product-modal-panel about-us-panel location-panel">
+
+        <button class="glass-icon-btn tap-fx about-us-close" id="closeLocationModal">✕</button>
+
+        <div class="about-us-top">
+          <div class="vt-brand-pill">
+            <img src="images/logo-wide.png" class="vt-brand-pill-logo" alt="C Rancho" />
+            <span class="vt-brand-pill-name">
+              C Rancho
+              <img class="verified-badge" src="images/icons/emoji-verified.gif" width="14" height="14" alt="موثّق" />
+            </span>
+          </div>
+          <div class="about-us-heading" data-i18n="locationModalTitle">العنوان</div>
+        </div>
+
+        <div class="about-us-body location-body">
+          <div class="location-map-frame">
+            <iframe id="locationMapIframe" src="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <p class="location-address-text" id="locationAddressText"></p>
+          <a href="https://www.google.com/maps" id="locationOpenMapsLink" class="location-open-maps-link" target="_blank" rel="noopener">
+            <img class="emoji-gif" src="images/icons/emoji-pin.gif" alt="📍" />
+            <span data-i18n="locationOpenInMaps">فتح في خرائط جوجل</span>
+          </a>
+        </div>
+
+        <div class="location-signoff" data-i18n="locationSeeYouSoon">See you soon !</div>
+      </div>
+    </div>
+
+    
+    <div class="product-modal about-us-modal" id="customerMessagesModal">
+      <div class="cart-overlay" id="customerMessagesOverlay"></div>
+      <div class="product-modal-panel about-us-panel inbox-panel">
+
+        <button class="glass-icon-btn tap-fx about-us-close" id="closeCustomerMessages">✕</button>
+
+        <div class="about-us-top">
+          <div class="vt-brand-pill">
+            <img src="images/logo-wide.png" class="vt-brand-pill-logo" alt="C Rancho" />
+            <span class="vt-brand-pill-name">
+              C Rancho
+              <img class="verified-badge" src="images/icons/emoji-verified.gif" width="14" height="14" alt="موثّق" />
+            </span>
+          </div>
+          <div class="about-us-heading" data-i18n="messagesInboxTitle">الرسائل</div>
+          <button class="small-btn delete tap-fx" id="clearAllCustomerMessagesBtn" data-i18n="messagesClearAll" style="margin-top:6px">مسح كل الرسائل</button>
+        </div>
+
+        <div class="about-us-body inbox-body" id="customerMessagesBody">
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="install-sheet-overlay" id="installSheetOverlay"></div>
+  <div class="install-sheet" id="installSheet">
+    <button class="glass-icon-btn tap-fx install-sheet-close" id="closeInstallSheet">✕</button>
+    <span class="install-sheet-handle"></span>
+    <img src="images/logo-wide.png" class="install-sheet-logo" alt="C Rancho" />
+    <h3 class="install-sheet-title" data-i18n="installSheetTitle">ثبت تطبيق C Rancho</h3>
+    <p class="install-sheet-desc" data-i18n="installSheetDesc">ثبت تطبيق سي رانشو للحصول على العروض</p>
+    <div class="install-sheet-actions">
+      <button class="glass-btn tap-fx" id="installSheetInstallBtn" data-i18n="installNowBtn">تثبيت</button>
+      <button class="install-sheet-reject tap-fx" id="installSheetRejectBtn" data-i18n="installLaterBtn">مش دلوقتي</button>
+    </div>
+  </div>
+
+  
+  <div class="product-modal about-us-modal reviews-modal" id="reviewsModal">
+    <div class="cart-overlay" id="reviewsModalOverlay"></div>
+    <div class="product-modal-panel about-us-panel reviews-panel">
+
+      <div class="page-bar">
+        <button class="glass-icon-btn tap-fx about-us-close" id="closeReviewsModal" aria-label="رجوع">✕</button>
+        <div class="page-bar-title" data-i18n="reviewsModalTitle">التقييمات</div>
+        <span class="page-bar-spacer"></span>
+      </div>
+
+      <div class="page-scroll rv-scroll">
+        <div class="rv-hero">
+          <div class="rv-hero-score">
+            <div class="reviews-summary-score" id="reviewsSummaryScore">—</div>
+            <div class="reviews-summary-stars" style="color:var(--muted)">☆☆☆☆☆</div>
+            <div class="reviews-summary-count"><span id="reviewsModalCount">0</span> <span data-i18n="reviewsBadgeWord">reviews</span></div>
+          </div>
+          <div class="reviews-bars" id="reviewsBars"></div>
+        </div>
+
+        <div class="rv-rate rate-us-box" id="rateUsBox">
+          <p class="rate-us-title" data-i18n="rateUsTitle">قيّمنا!</p>
+          <div class="rate-us-stars" id="rateUsStars" role="group" aria-label="rating">
+            <button type="button" class="rate-star" data-val="1" aria-label="1">✩</button>
+            <button type="button" class="rate-star" data-val="2" aria-label="2">✩</button>
+            <button type="button" class="rate-star" data-val="3" aria-label="3">✩</button>
+            <button type="button" class="rate-star" data-val="4" aria-label="4">✩</button>
+            <button type="button" class="rate-star" data-val="5" aria-label="5">✩</button>
+          </div>
+        </div>
+
+        <div class="reviews-list" id="reviewsList"></div>
+      </div>
+
+      <div class="rv-sheet-backdrop" id="reviewSheetBackdrop"></div>
+      <div class="rv-sheet" id="reviewSheet" aria-hidden="true">
+        <span class="rv-sheet-handle"></span>
+        <p class="rv-sheet-title" data-i18n="reviewSheetTitle">شاركنا رأيك</p>
+        <div class="rate-us-stars rv-sheet-stars" id="reviewSheetStars" role="group">
+          <button type="button" class="rate-star" data-val="1" aria-label="1">✩</button>
+          <button type="button" class="rate-star" data-val="2" aria-label="2">✩</button>
+          <button type="button" class="rate-star" data-val="3" aria-label="3">✩</button>
+          <button type="button" class="rate-star" data-val="4" aria-label="4">✩</button>
+          <button type="button" class="rate-star" data-val="5" aria-label="5">✩</button>
+        </div>
+        <div class="field">
+          <label data-i18n="nameLabel">الاسم</label>
+          <input type="text" id="reviewNameInput" placeholder="اكتب اسمك" data-i18n-placeholder="namePlaceholder" maxlength="40" />
+        </div>
+        <div class="field">
+          <label><span data-i18n="reviewCommentLabel">تعليقك</span> <span class="rv-required">*</span></label>
+          <textarea id="reviewCommentInput" rows="4" maxlength="300" placeholder="اكتب رأيك في المكان..." data-i18n-placeholder="reviewCommentPlaceholder"></textarea>
+          <span class="rv-counter" id="reviewCommentCounter">0 / 300</span>
+        </div>
+        <p class="error-msg" id="reviewFormError"></p>
+        <button class="glass-btn tap-fx" id="submitReviewBtn" style="width:100%" data-i18n="submitReviewBtn">إرسال التقييم</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="product-modal about-us-modal" id="favoritesModal">
+    <div class="cart-overlay" id="favoritesModalOverlay"></div>
+    <div class="product-modal-panel about-us-panel inbox-panel">
+      <button class="glass-icon-btn tap-fx about-us-close" id="closeFavoritesModal">✕</button>
+      <div class="about-us-top">
+        <div class="vt-brand-pill">
+          <img src="images/logo-wide.png" class="vt-brand-pill-logo" alt="C Rancho" />
+          <span class="vt-brand-pill-name">
+            C Rancho
+            <img class="verified-badge" src="images/icons/emoji-verified.gif" width="14" height="14" alt="موثّق" />
+          </span>
+        </div>
+        <div class="about-us-heading" data-i18n="browseFavorites">المفضلة</div>
+      </div>
+      <div class="about-us-body inbox-body" id="favoritesBody"></div>
+    </div>
+  </div>
+
+  
+  <div class="product-modal about-us-modal" id="myOrdersModal">
+    <div class="cart-overlay" id="myOrdersModalOverlay"></div>
+    <div class="product-modal-panel about-us-panel inbox-panel">
+      <button class="glass-icon-btn tap-fx about-us-close" id="closeMyOrdersModal">✕</button>
+      <div class="about-us-top">
+        <div class="vt-brand-pill">
+          <img src="images/logo-wide.png" class="vt-brand-pill-logo" alt="C Rancho" />
+          <span class="vt-brand-pill-name">
+            C Rancho
+            <img class="verified-badge" src="images/icons/emoji-verified.gif" width="14" height="14" alt="موثّق" />
+          </span>
+        </div>
+        <div class="about-us-heading" data-i18n="browseMyOrders">طلباتي</div>
+      </div>
+      <div class="about-us-body inbox-body" id="myOrdersBody"></div>
+    </div>
+  </div>
+
+  
+  <div class="product-modal about-us-modal order-tracking-modal" id="orderTrackingModal">
+    <div class="cart-overlay" id="orderTrackingModalOverlay"></div>
+    <div class="product-modal-panel about-us-panel order-tracking-panel">
+      <button class="glass-icon-btn tap-fx about-us-close" id="closeOrderTrackingModal">✕</button>
+      <div class="about-us-top">
+        <div class="vt-brand-pill">
+          <img src="images/logo-wide.png" class="vt-brand-pill-logo" alt="C Rancho" />
+          <span class="vt-brand-pill-name">
+            C Rancho
+            <img class="verified-badge" src="images/icons/emoji-verified.gif" width="14" height="14" alt="موثّق" />
+          </span>
+        </div>
+        <div class="about-us-heading" data-i18n="orderTrackingTitle">تتبع الأوردر</div>
+        <div class="order-tracking-code" id="orderTrackingCode">#—</div>
+      </div>
+      <div class="about-us-body order-tracking-body">
+        <div class="order-progress-ring" id="orderTrackingRing" style="--ring-pct:0">
+          <span class="order-progress-ring-value" id="orderTrackingPercent">0%</span>
+        </div>
+        <p class="order-progress-stage-label" id="orderTrackingStageLabel"></p>
+        <button class="glass-btn tap-fx order-received-btn" id="orderReceivedBtn" style="display:none" data-i18n="orderReceivedBtn">تم الاستلام</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+
+  <script>
+    window.SITE_VERSION = "28";
+  </script>
+ <script src="Mohand/~0_rkfkrwpwpw~.js"></script>
+ <script src="Mohand/voice-assistant.js?v=12"></script>
+ <script src="Mohand/quick-order.js?v=12"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        // الكاش مرتبط برقم الإصدار: لما تغيّر window.SITE_VERSION الكاش القديم بيتمسح ويتحمل كل حاجة من الأول
+        const hadController = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.register("sw.js?v=" + encodeURIComponent(window.SITE_VERSION || "1")).catch(() => {});
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (hadController && !sessionStorage.getItem("vt_sw_reloaded")) {
+            sessionStorage.setItem("vt_sw_reloaded", "1");
+            location.reload();
+          }
+        });
+      });
+    }
+  </script>
+</body>
+</html>

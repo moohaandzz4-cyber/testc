@@ -1,0 +1,1859 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>لوحة المالك</title>
+<link rel="icon" type="image/png" sizes="192x192" href="images/icons/icon-192.png" />
+<link rel="stylesheet" href="css/style.css" />
+<style>
+  body { padding-bottom: 60px; }
+  .ow-wrap { width: min(980px, 94%); margin: 0 auto; }
+  .ow-header { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--surface) 88%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .ow-header .ow-wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ow-title { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+  .ow-title img { width: auto; height: 32px; max-width: 130px; border-radius: 0; object-fit: contain; }
+  .ow-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 2px 6px; scrollbar-width: none; }
+  .ow-tabs::-webkit-scrollbar { display: none; }
+  .ow-tab { flex-shrink: 0; border: 1px solid var(--line); background: var(--surface); color: var(--muted); font-weight: 700; padding: 9px 16px; border-radius: 999px; cursor: pointer; font-size: .92rem; }
+  .ow-tab.active { background: var(--glass-bg); color: #fff; border-color: var(--glass-border); }
+  .cafe-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; }
+  .cafe-input { padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: .95rem; width: 100%; min-width: 0; font-family: inherit; }
+  .cafe-input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .cafe-row { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 16px; padding: 10px; background: var(--surface-2); }
+  @media (max-width: 640px) { .cafe-add, .cafe-row { grid-template-columns: 1fr; } }
+  .ow-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); margin-top: 14px; }
+  .ow-card h2 { margin: 0 0 4px; font-size: 1.1rem; }
+  .ow-card .sub { margin: 0 0 14px; color: var(--muted); font-size: .86rem; line-height: 1.6; }
+  .ow-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .ow-field { display: flex; flex-direction: column; gap: 5px; }
+  .ow-field label { font-size: .82rem; font-weight: 700; color: var(--muted); }
+  .ow-field input, .ow-field select, .ow-field textarea { padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font-size: .95rem; width: 100%; }
+  .ow-field input:focus, .ow-field select:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  .ow-field input.invalid { border-color: #e11d48; outline: 2px solid rgba(225, 29, 72, .25); }
+  .ow-field small { color: var(--muted); font-size: .74rem; }
+  .ow-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .ow-btn { border: none; cursor: pointer; font-weight: 800; padding: 10px 18px; border-radius: 999px; font-size: .9rem; color: #fff; background: var(--glass-bg); border: 1px solid var(--glass-border); }
+  .ow-btn.sec { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .ow-btn.danger { background: #e11d48; border-color: #e11d48; }
+  .ow-btn.sm { padding: 7px 13px; font-size: .8rem; }
+  .ow-btn:disabled { opacity: .55; cursor: wait; }
+  .ow-empty { text-align: center; color: var(--muted); padding: 18px; }
+  .ow-hide { display: none !important; }
+  /* طرق الطلب + الطلب السريع */
+  .m-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; }
+  .m-name-edit { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .q-sec { border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow); padding: 14px; margin-top: 14px; }
+  .q-sec.is-hidden { opacity: .7; border-style: dashed; }
+  .q-sec-head { display: grid; grid-template-columns: 54px 1fr 1fr; gap: 8px; align-items: center; }
+  .q-group { border: 1px dashed var(--line); border-radius: 16px; padding: 12px; margin-top: 10px; background: var(--surface-2); display: grid; gap: 10px; }
+  .q-list { max-height: 230px; overflow-y: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 6px; display: grid; gap: 2px; }
+  .q-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; cursor: pointer; font-size: .88rem; }
+  .q-item:hover { background: var(--surface-2); }
+  .q-item input { accent-color: var(--accent); flex-shrink: 0; }
+  .q-item small { color: var(--muted); margin-inline-start: auto; white-space: nowrap; }
+  .q-sub { font-size: .8rem; font-weight: 800; color: var(--muted); margin: 0; }
+  .q-num { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 640px) { .q-sec-head { grid-template-columns: 54px 1fr; } .q-sec-head > :nth-child(3) { grid-column: 1/-1; } .m-name-edit { grid-template-columns: 1fr; } }
+
+
+  /* login */
+  .ow-login { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .ow-login-box { width: min(400px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 28px 22px; box-shadow: var(--shadow); text-align: center; }
+  .ow-login-box img { width: auto; height: 70px; max-width: 80%; border-radius: 0; margin: 0 auto 10px; object-fit: contain; display: block; }
+  .ow-login-box h1 { margin: 0 0 4px; font-size: 1.3rem; }
+  .ow-login-box p { color: var(--muted); margin: 0 0 18px; font-size: .88rem; }
+  .ow-login-box .ow-field { text-align: start; margin-bottom: 12px; }
+  .ow-err { color: #e11d48; font-size: .86rem; min-height: 1.2em; margin: 6px 0 10px; line-height: 1.6; }
+
+  /* branches */
+  .br-list { display: grid; gap: 12px; }
+  .br-item { border: 1px solid var(--line); border-radius: 18px; padding: 14px; background: var(--surface-2); display: grid; gap: 8px; }
+  .br-item.is-hidden { opacity: .72; border-style: dashed; }
+  .br-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .br-name { font-weight: 800; font-size: 1.02rem; }
+  .br-meta { color: var(--muted); font-size: .84rem; line-height: 1.7; word-break: break-word; }
+  .br-chip { font-size: .72rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+  .br-chip.ok { color: #16a34a; border-color: #16a34a55; }
+  .br-chip.off { color: #e11d48; border-color: #e11d4855; }
+  .br-chip.core { color: var(--muted); }
+
+  /* modal */
+  .ow-modal { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .55); display: none; align-items: flex-end; justify-content: center; padding: 0; }
+  .ow-modal.open { display: flex; }
+  .ow-modal-panel { width: min(640px, 100%); max-height: 92vh; overflow-y: auto; background: var(--surface); border-radius: 26px 26px 0 0; padding: 20px 18px 28px; border: 1px solid var(--line); }
+  @media (min-width: 700px) { .ow-modal { align-items: center; } .ow-modal-panel { border-radius: 26px; } }
+  .ow-modal-panel h3 { margin: 0 0 14px; }
+
+  /* options (color mode) */
+  .opt-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .opt { border: 2px solid var(--line); border-radius: 20px; padding: 14px; cursor: pointer; background: var(--surface-2); text-align: center; transition: .15s; }
+  .opt.selected { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .opt .sw { height: 64px; border-radius: 14px; margin-bottom: 8px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+  .opt b { display: block; }
+  .opt span { font-size: .78rem; color: var(--muted); }
+
+  /* themes */
+  .th-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .th-card { border: 2px solid var(--line); border-radius: 18px; padding: 8px; cursor: pointer; background: var(--surface-2); text-align: center; position: relative; }
+  .th-card .sw { height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 6px; }
+  .th-card b { font-size: .78rem; display: block; line-height: 1.3; }
+  .th-card.selected { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .th-card .tag { position: absolute; top: -8px; inset-inline-end: -4px; font-size: .62rem; font-weight: 800; background: #16a34a; color: #fff; padding: 2px 8px; border-radius: 999px; }
+  .pv-box { border: 1px dashed var(--line); border-radius: 22px; padding: 12px; margin-top: 14px; }
+  .pv-scope { background: var(--bg); color: var(--ink); border-radius: 18px; padding: 14px; }
+  .pv-chips { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .pv-scope .products-grid { padding: 6px 0 8px; grid-template-columns: repeat(2, 1fr); }
+  .pv-scope .product-card .info { padding: 10px 12px 12px; }
+  .pv-scope .product-card img { height: 100px; width: 100%; object-fit: cover; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; background: var(--surface-2); color: var(--ink); padding: 7px 14px; cursor: pointer; font-weight: 700; font-size: .82rem; }
+  .seg button.on { background: var(--glass-bg); color: #fff; }
+
+  /* schedule */
+  .sc-item { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 16px; padding: 10px 12px; flex-wrap: wrap; }
+  .sc-item .sc-emoji { font-size: 1.5rem; }
+  .sc-item .sc-body { flex: 1; min-width: 160px; }
+  .sc-item b { display: block; }
+  .sc-item span.d { color: var(--muted); font-size: .8rem; }
+  .sc-item.off { opacity: .55; }
+  .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch .sl { position: absolute; inset: 0; background: var(--line); border-radius: 999px; transition: .2s; cursor: pointer; }
+  .switch .sl::before { content: ""; position: absolute; width: 20px; height: 20px; top: 3px; inset-inline-start: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+  .switch input:checked + .sl { background: #16a34a; }
+  .switch input:checked + .sl::before { transform: translateX(-20px); }
+  html[dir="ltr"] .switch input:checked + .sl::before { transform: translateX(20px); }
+  .note { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 14px; padding: 10px 12px; font-size: .82rem; line-height: 1.7; color: var(--ink); }
+  .status-line { margin-top: 10px; font-size: .9rem; }
+
+  /* forgot password / OTP */
+  .ow-forgot { display: inline-block; margin: 2px 0 8px; font-size: .86rem; color: var(--accent); font-weight: 700; cursor: pointer; text-decoration: underline; }
+  .otp-row { display: flex; align-items: center; justify-content: center; gap: 8px; direction: ltr; margin: 14px 0 6px; }
+  .otp-row input { width: 44px; height: 54px; text-align: center; font-size: 1.5rem; font-weight: 800; border-radius: 14px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); padding: 0; }
+  .otp-row input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .otp-row input.bad { border-color: #e11d48; animation: otpShake .35s; }
+  .otp-row .dash { font-size: 1.6rem; font-weight: 800; color: var(--muted); }
+  @keyframes otpShake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  .otp-timer { font-size: 1.5rem; font-weight: 800; color: var(--accent); min-height: 2rem; margin: 6px 0; }
+  .otp-timer button { font-size: .95rem; }
+  .otp-msg { font-size: .88rem; color: var(--muted); margin: 0 0 4px; line-height: 1.6; }
+  /* generic */
+  .chk-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chk { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface-2); padding: 7px 12px; border-radius: 999px; font-size: .86rem; font-weight: 700; cursor: pointer; }
+  .chk input { accent-color: var(--accent); }
+  .pay-ico { width: 46px; height: 46px; object-fit: contain; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+  .pay-item { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pay-item .br-meta { flex: 1; min-width: 140px; }
+  .media-prev { max-width: 100%; max-height: 180px; border-radius: 14px; border: 1px solid var(--line); margin-top: 8px; display: none; }
+  .hero-box { border: 1px solid var(--line); border-radius: 18px; padding: 14px; background: var(--surface-2); margin-top: 12px; }
+  .hero-box h3 { margin: 0 0 10px; font-size: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- ============ تسجيل الدخول ============ -->
+<div class="ow-login" id="loginView">
+  <div class="ow-login-box">
+    <img src="images/logo-wide.png" alt="" onerror="this.style.display='none'" />
+    <h1>لوحة المالك</h1>
+    <p id="loginSub">سجّل الدخول عشان تتحكم في الموقع</p>
+    <div class="ow-field" id="loginFields1"><label for="loginUser">اسم المستخدم</label><input id="loginUser" autocomplete="username" autocapitalize="none" /></div>
+    <div class="ow-field" id="loginFields2"><label for="loginPass">كلمة المرور</label><input id="loginPass" type="password" autocomplete="current-password" /></div>
+    <div style="text-align:start"><a class="ow-forgot" id="forgotLink">هل نسيت كلمة المرور؟ (Forgot password?)</a></div>
+    <div class="ow-err" id="loginErr"></div>
+    <button class="ow-btn" id="loginBtn" style="width:100%;padding:13px">دخول</button>
+
+  </div>
+</div>
+
+<!-- ============ اللوحة ============ -->
+<div id="appView" class="ow-hide">
+  <header class="ow-header">
+    <div class="ow-wrap">
+      <div class="ow-title"><img src="images/logo-wide.png" alt="" onerror="this.style.display='none'" /> لوحة المالك</div>
+      <div class="ow-row">
+        <a class="ow-btn sec sm" href="index.html" target="_blank" rel="noopener">فتح الموقع ↗</a>
+        <button class="ow-btn sec sm" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ow-wrap">
+    <nav class="ow-tabs" id="tabs">
+      <button class="ow-tab active" data-tab="branches">🏪 الفروع</button>
+      <button class="ow-tab" data-tab="name">✏️ اسم المكان</button>
+      <button class="ow-tab" data-tab="color">🌓 لون الموقع</button>
+      <button class="ow-tab" data-tab="offers">🎉 ثيم العروض</button>
+      <button class="ow-tab" data-tab="schedule">📅 الجدولة</button>
+      <button class="ow-tab" data-tab="hours">🕓 فتح / قفل الفرع</button>
+      <button class="ow-tab" data-tab="categories">🗂️ الأقسام</button>
+      <button class="ow-tab" data-tab="payments">💳 الدفع</button>
+      <button class="ow-tab" data-tab="cafes">☕ الكافيهات</button>
+      <button class="ow-tab" data-tab="methods">🧭 طرق الطلب</button>
+      <button class="ow-tab" data-tab="quick">⚡ الطلب السريع</button>
+      <button class="ow-tab" data-tab="hero">🖼️ الواجهة</button>
+      <button class="ow-tab" data-tab="about">ℹ️ عننا</button>
+      <button class="ow-tab" data-tab="orders">🛎️ الطلبات</button>
+    </nav>
+
+    <!-- الفروع -->
+    <section id="tab-branches">
+      <div class="ow-card">
+        <div class="ow-row" style="justify-content:space-between">
+          <div><h2>الفروع</h2><p class="sub" style="margin:0">أضف فرع جديد، عدّل بياناته، اخفيه مؤقتًا أو احذفه.</p></div>
+          <button class="ow-btn" id="addBranchBtn">＋ إضافة فرع</button>
+        </div>
+        <div class="br-list" id="branchList" style="margin-top:14px"></div>
+      </div>
+      <div class="ow-card" id="removedCard" style="display:none">
+        <h2>🗑️ فروع محذوفة</h2>
+        <p class="sub">الفروع الأساسية المحذوفة ممكن ترجعها من هنا (بياناتها ما اتمسحتش).</p>
+        <div class="br-list" id="removedList"></div>
+      </div>
+    </section>
+
+    <!-- الاسم -->
+    <section id="tab-name" class="ow-hide">
+      <div class="ow-card">
+        <h2>اسم المكان</h2>
+        <p class="sub">الاسم الجديد بيتغير في كل صفحات الموقع (العنوان، الهيدر، الفوتر، النصوص، الأسماء في التبويب).</p>
+        <div class="ow-grid">
+          <div class="ow-field"><label for="nameAr">الاسم بالعربي</label><input id="nameAr" placeholder="سي رانشو" /></div>
+          <div class="ow-field"><label for="nameEn">الاسم بالإنجليزي</label><input id="nameEn" placeholder="C Rancho" dir="ltr" style="text-align:left" /></div>
+        </div>
+        <div class="ow-row" style="margin-top:14px">
+          <button class="ow-btn" id="saveNameBtn">حفظ الاسم</button>
+          <button class="ow-btn sec" id="resetNameBtn">رجوع للاسم الأصلي</button>
+        </div>
+        <p class="sub" style="margin-top:12px">ملحوظة: اللوجو (images/logo.png) واسم تطبيق الموبايل المثبّت (manifest.json) ثابتين في الملفات.</p>
+      </div>
+    </section>
+
+    <!-- لون الموقع -->
+    <section id="tab-color" class="ow-hide">
+      <div class="ow-card">
+        <h2>لون الموقع (Dark / Light)</h2>
+        <p class="sub">اختار وضع الموقع للزوار.</p>
+        <div class="opt-grid" id="colorOpts">
+          <div class="opt" data-mode="user"><div class="sw" style="background:linear-gradient(135deg,#fffaf6 50%,#2e0a0e 50%)">🔄</div><b>الزائر يختار</b><span>زرار تبديل شغال (الافتراضي)</span></div>
+          <div class="opt" data-mode="light"><div class="sw" style="background:#fffaf6">☀️</div><b>فاتح دائمًا</b><span>ويختفي زرار التبديل</span></div>
+          <div class="opt" data-mode="dark"><div class="sw" style="background:#2e0a0e;color:#fff">🌙</div><b>داكن دائمًا</b><span>خلفية #2e0a0e ويختفي زرار التبديل</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ثيم العروض -->
+    <section id="tab-offers" class="ow-hide">
+      <div class="ow-card">
+        <h2>ثيم قسم العروض</h2>
+        <p class="sub">اختار مناسبة وشوف المعاينة تحت قبل ما تطبقها على الموقع.</p>
+        <div class="th-grid" id="themeGrid"></div>
+
+        <div id="customEditor" class="ow-hide" style="margin-top:14px">
+          <div class="ow-grid">
+            <div class="ow-field"><label>اللون الأول</label><input type="color" id="cuC1" /></div>
+            <div class="ow-field"><label>اللون التاني</label><input type="color" id="cuC2" /></div>
+            <div class="ow-field"><label>الإيموجي الأساسي</label><input id="cuEmoji" maxlength="4" placeholder="🎨" /></div>
+            <div class="ow-field"><label>إيموجي متطايرة (حتى 8)</label><input id="cuFloaters" placeholder="✨⭐🎉" /></div>
+            <div class="ow-field"><label>العنوان بالعربي</label><input id="cuTitleAr" placeholder="عروض خاصة" /></div>
+            <div class="ow-field"><label>العنوان بالإنجليزي</label><input id="cuTitleEn" dir="ltr" placeholder="Special Offers" /></div>
+            <div class="ow-field"><label>سطر فرعي بالعربي</label><input id="cuSubAr" /></div>
+            <div class="ow-field"><label>سطر فرعي بالإنجليزي</label><input id="cuSubEn" dir="ltr" /></div>
+          </div>
+        </div>
+
+        <div class="pv-box">
+          <div class="ow-row" style="justify-content:space-between;margin-bottom:10px">
+            <b>👁️ معاينة: <span id="pvName"></span></b>
+            <div class="seg" id="pvMode"><button data-m="light" class="on">فاتح</button><button data-m="dark">داكن</button></div>
+          </div>
+          <div class="pv-scope" id="pv" data-theme="light">
+            <div class="pv-chips">
+              <button class="category-chip" type="button">الكل</button>
+              <button class="category-chip category-chip-offer active" type="button">العروض</button>
+              <button class="category-chip" type="button">برجر</button>
+            </div>
+            <div class="products-grid offers-grid" id="pvGrid"></div>
+          </div>
+        </div>
+
+        <div class="ow-row" style="margin-top:14px">
+          <button class="ow-btn" id="applyThemeBtn">✅ تطبيق على الموقع</button>
+          <button class="ow-btn sec" id="openPreviewBtn">فتح معاينة في الموقع ↗</button>
+          <button class="ow-btn sec" id="resetThemeBtn">↩︎ رجوع للافتراضي</button>
+        </div>
+        <div class="status-line" id="themeStatus"></div>
+      </div>
+    </section>
+
+    <!-- فتح / قفل الفرع -->
+    <section id="tab-hours" class="ow-hide">
+      <div class="ow-card">
+        <h2>فتح / قفل الفرع</h2>
+        <p class="sub">يدوي: انت بتفتح وتقفل الفرع بنفسك من mohand.html. أوتوماتيك: الفرع بيفتح ويقفل لوحده في المواعيد اللي تحددها (بتوقيت القاهرة). في الأوتوماتيك لو الأدمن ظبط الفرع "مشغول" جوه الميعاد بيفضل مشغول.</p>
+      </div>
+      <div id="hoursList"></div>
+    </section>
+
+    <!-- الجدولة -->
+    <section id="tab-schedule" class="ow-hide">
+      <div class="ow-card">
+        <div class="ow-row" style="justify-content:space-between">
+          <div><h2>الجدولة التلقائية للثيم</h2><p class="sub" style="margin:0">الثيم بيتغير لوحده في المواعيد اللي تحددها، ويرجع للثيم المختار يدويًا بعدها.</p></div>
+          <label class="switch" title="تفعيل الجدولة"><input type="checkbox" id="autoSwitch" /><span class="sl"></span></label>
+        </div>
+        <div class="status-line" id="scheduleStatus"></div>
+      </div>
+
+      <div class="ow-card">
+        <h2>المواعيد</h2>
+        <p class="sub">لو أكتر من موعد جوّه نفس اليوم، بيتطبق الأول في القائمة.</p>
+        <div class="br-list" id="scheduleList"></div>
+        <div class="ow-row" style="margin-top:12px">
+          <button class="ow-btn sec" id="presetsBtn">⚡ إضافة مواعيد مقترحة</button>
+        </div>
+      </div>
+
+      <div class="ow-card">
+        <h2>إضافة موعد</h2>
+        <div class="ow-grid">
+          <div class="ow-field"><label>الثيم</label><select id="scTheme"></select></div>
+          <div class="ow-field"><label>نوع التاريخ</label>
+            <select id="scType"><option value="gregorian">ميلادي (من - إلى)</option><option value="hijri">هجري (شهر وأيام)</option></select>
+          </div>
+        </div>
+        <div class="ow-grid" id="scGreg" style="margin-top:12px">
+          <div class="ow-field"><label>من</label><input type="date" id="scFrom" /></div>
+          <div class="ow-field"><label>إلى</label><input type="date" id="scTo" /></div>
+          <div class="ow-field"><label>يتكرر كل سنة</label>
+            <select id="scYearly"><option value="1">نعم — كل سنة</option><option value="0">لا — مرة واحدة</option></select>
+          </div>
+        </div>
+        <div class="ow-grid ow-hide" id="scHij" style="margin-top:12px">
+          <div class="ow-field"><label>الشهر الهجري</label><select id="scHMonth"></select></div>
+          <div class="ow-field"><label>من يوم</label><input type="number" id="scHFrom" min="1" max="30" value="1" /></div>
+          <div class="ow-field"><label>إلى يوم</label><input type="number" id="scHTo" min="1" max="30" value="30" /></div>
+        </div>
+        <div class="ow-row" style="margin-top:14px"><button class="ow-btn" id="addScheduleBtn">＋ إضافة</button></div>
+        <div class="ow-field" style="margin-top:16px;max-width:320px">
+          <label>ضبط التاريخ الهجري (حسب رؤية الهلال في مصر)</label>
+          <select id="hijriOffset"><option value="-1">يوم أقل (-1)</option><option value="0">بدون تعديل</option><option value="1">يوم أكتر (+1)</option></select>
+        </div>
+      </div>
+    </section>
+    <!-- الأقسام -->
+    <section id="tab-categories" class="ow-hide">
+      <div class="ow-card">
+        <h2>الأقسام (التصنيفات)</h2>
+        <p class="sub">اختار الفروع اللي التغيير يتطبق عليها: كلها، أو فرع، أو اتنين، أو أكتر.</p>
+        <div class="chk-row" id="catBranches"></div>
+        <div class="ow-row" style="margin-bottom:12px"><button class="ow-btn" id="catAddBtn">＋ إضافة قسم</button><button class="ow-btn sec" id="catReloadBtn">🔄 تحديث</button></div>
+        <div class="br-list" id="catList"><div class="ow-empty">جاري التحميل...</div></div>
+      </div>
+    </section>
+
+    <!-- طرق الدفع -->
+    <section id="tab-payments" class="ow-hide">
+      <div class="ow-card">
+        <div class="ow-row" style="justify-content:space-between">
+          <div><h2>طرق الدفع</h2><p class="sub" style="margin:0">أضف طريقة دفع بصورة GIF، أو عطّلها مؤقتًا، أو احذفها.</p></div>
+          <button class="ow-btn" id="payAddBtn">＋ إضافة طريقة</button>
+        </div>
+        <div class="br-list" id="payList" style="margin-top:14px"></div>
+      </div>
+      <div class="ow-card" id="payRemovedCard" style="display:none"><h2>🗑️ طرق محذوفة</h2><div class="br-list" id="payRemovedList"></div></div>
+    </section>
+
+    <!-- الكافيهات (اسم فقط) -->
+    <section id="tab-cafes" class="ow-hide">
+      <div class="ow-card">
+        <div class="ow-row" style="justify-content:space-between">
+          <div>
+            <h2>الكافيهات</h2>
+            <p class="sub" style="margin:0">دي الأسماء اللي هتظهر للعميل لما يختار «كافيه» بعد إتمام الطلب. أضف، غيّر الاسم، أو احذف.</p>
+          </div>
+        </div>
+        <div class="cafe-add" style="margin-top:14px">
+          <input id="cafeNewName" class="cafe-input" placeholder="اسم الكافيه (عربي)" maxlength="40" />
+          <input id="cafeNewNameEn" class="cafe-input" dir="ltr" placeholder="Cafe name (English, optional)" maxlength="40" />
+          <button class="ow-btn" id="cafeAddBtn">＋ إضافة</button>
+        </div>
+        <div class="br-list" id="cafeList" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <!-- طرق الطلب (كافيه / توصيل / استلام + طرق جديدة بصوت إجباري) -->
+    <section id="tab-methods" class="ow-hide">
+      <div class="ow-card">
+        <h2>🧭 طرق الطلب</h2>
+        <p class="sub">كل طريقة طلب ليها <b>صوت</b> بيشتغل في لوحة الفرع لما حد يطلب بيها. تقدر تغيّر صوت الطرق الأساسية، وتضيف طرق جديدة (الصوت فيها <b>إجباري</b>). الملفات بتتحفظ مباشرة في Firestore — مش محتاج Firebase Storage ولا خطة Blaze.</p>
+        <div class="br-list" id="mBuiltinList"></div>
+      </div>
+      <div class="ow-card">
+        <h2>＋ إضافة طريقة طلب جديدة</h2>
+        <div class="ow-grid" style="margin-top:8px">
+          <div class="ow-field"><label>الاسم (عربي) *</label><input id="mNewName" maxlength="30" placeholder="مثال: داخل المحل" /></div>
+          <div class="ow-field"><label>الاسم (English)</label><input id="mNewNameEn" dir="ltr" maxlength="30" placeholder="Dine-in" /></div>
+          <div class="ow-field"><label>خانة إضافية يكتبها العميل (اختياري)</label><input id="mNewField" maxlength="30" placeholder="مثال: رقم الطاولة" /><small>سيبها فاضية لو مش محتاج خانة.</small></div>
+          <div class="ow-field"><label>اسم الخانة (English)</label><input id="mNewFieldEn" dir="ltr" maxlength="30" placeholder="Table number" /></div>
+          <div class="ow-field"><label>الأيقونة (اختياري)</label><input type="file" id="mNewIcon" accept="image/gif,image/png,image/webp,image/jpeg" /><small>GIF لحد 150KB أو صورة (بتتصغّر تلقائي).</small></div>
+          <div class="ow-field"><label>🔊 الصوت * (إجباري)</label><input type="file" id="mNewSound" accept="audio/*,.mp3,.wav,.ogg,.m4a" /><small>اختار ملف من جهازك — حد أقصى حوالي 650KB (mp3 قصير كفاية).</small></div>
+        </div>
+        <p class="ow-err" id="mNewErr"></p>
+        <div class="ow-row"><button class="ow-btn" id="mAddBtn">＋ إضافة الطريقة</button><button class="ow-btn sec" id="mTrySoundBtn">🔊 جرّب الصوت المختار</button></div>
+      </div>
+      <div class="ow-card">
+        <h2>🧩 الطرق اللي ضفتها</h2>
+        <div class="br-list" id="mCustomList" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <!-- الطلب السريع / العشوائية -->
+    <section id="tab-quick" class="ow-hide">
+      <div class="ow-card">
+        <h2>⚡ الطلب السريع (قسم العشوائية)</h2>
+        <p class="sub">دي الخيارات اللي بتظهر للعميل لما يدوس على زر «طلب سريع». كل قسم ممكن يضيف منتجات للسلة <b>كلها</b> أو <b>عشوائي</b> منها. اختيارات المنتجات والإضافات بتتحفظ <b>لكل فرع على حدة</b>.</p>
+        <div class="ow-row" style="margin-bottom:10px">
+          <span style="font-weight:800;font-size:.86rem">الفرع اللي بتظبطه:</span>
+          <div class="chk-row" id="qBranches" style="margin:0"></div>
+        </div>
+        <div class="cafe-add" style="grid-template-columns:1fr 1fr 90px auto">
+          <input id="qNewName" class="cafe-input" placeholder="اسم القسم (عربي)" maxlength="40" />
+          <input id="qNewNameEn" class="cafe-input" dir="ltr" placeholder="Section name (English)" maxlength="40" />
+          <input id="qNewEmoji" class="cafe-input" placeholder="🎲" maxlength="4" style="text-align:center" />
+          <button class="ow-btn" id="qAddSecBtn">＋ إضافة قسم</button>
+        </div>
+        <div class="ow-row" style="margin-top:12px">
+          <button class="ow-btn" id="qSaveBtn">💾 حفظ كل التغييرات</button>
+          <button class="ow-btn sec" id="qResetBtn">↺ رجوع للأقسام الافتراضية</button>
+          <span class="br-chip off ow-hide" id="qDirty">فيه تغييرات لسه متحفظتش</span>
+        </div>
+      </div>
+      <div id="qSections"></div>
+    </section>
+
+    <!-- الواجهة (Hero) -->
+    <section id="tab-hero" class="ow-hide">
+      <div class="ow-card">
+        <h2>صورة / فيديو الواجهة (Branch Hero)</h2>
+        <p class="sub">مسار للخلفية (صورة)، ومسار للواجهة (صورة أو فيديو). لو اخترت فيديو، صورة الواجهة مبتتحملش خالص.</p>
+
+        <div class="hero-box">
+          <h3>1) الخلفية (صورة)</h3>
+          <div class="ow-grid">
+            <div class="ow-field"><label>المصدر</label><select id="hBgSource"><option value="default">الافتراضي</option><option value="url">لينك</option><option value="file">رفع ملف</option></select></div>
+            <div class="ow-field" id="hBgUrlWrap"><label>لينك الصورة</label><input id="hBgUrl" dir="ltr" placeholder="https://..." /></div>
+            <div class="ow-field ow-hide" id="hBgFileWrap"><label>اختار صورة</label><input type="file" id="hBgFile" accept="image/*" /></div>
+          </div>
+          <img class="media-prev" id="hBgPrev" alt="" />
+        </div>
+
+        <div class="hero-box">
+          <h3>2) الواجهة (صورة أو فيديو)</h3>
+          <div class="ow-grid">
+            <div class="ow-field"><label>النوع</label><select id="hFrType"><option value="image">صورة</option><option value="video">فيديو</option></select></div>
+            <div class="ow-field"><label>المصدر</label><select id="hFrSource"><option value="default">الافتراضي (images/branch-hero.mp4 للفيديو)</option><option value="url">لينك</option><option value="file">رفع ملف</option></select></div>
+            <div class="ow-field" id="hFrUrlWrap"><label>اللينك (mp4 لو فيديو)</label><input id="hFrUrl" dir="ltr" placeholder="https://..." /></div>
+            <div class="ow-field ow-hide" id="hFrFileWrap"><label>اختار الملف</label><input type="file" id="hFrFile" /><small id="hFrHint">صورة</small></div>
+          </div>
+          <img class="media-prev" id="hFrPrevImg" alt="" />
+          <video class="media-prev" id="hFrPrevVid" muted loop playsinline controls></video>
+        </div>
+
+        <div class="ow-row" style="margin-top:14px"><button class="ow-btn" id="heroSaveBtn">💾 حفظ</button><button class="ow-btn sec" id="heroResetBtn">↩︎ الافتراضي</button></div>
+        <p class="sub" style="margin-top:12px">الرفع المباشر: الصور بتتصغّر تلقائيًا، والفيديو لحد 700KB تقريبًا. للفيديوهات الأكبر استخدم لينك مباشر. صورة معاينة اللينك (og:image) ثابتة في index.html ومبتتغيرش من هنا.</p>
+      </div>
+    </section>
+
+    <!-- عننا -->
+    <section id="tab-about" class="ow-hide">
+      <div class="ow-card">
+        <h2>عننا — تواصل معنا والمالك</h2>
+        <p class="sub">بتظهر تحت نص "من نحن" في الموقع. سيب الخانة فاضية لو مش عايزها تظهر.</p>
+        <h3 style="margin:0 0 8px;font-size:1rem">📞 تواصل معنا</h3>
+        <div class="ow-grid">
+          <div class="ow-field"><label>رقم الهاتف</label><input id="abPhone" dir="ltr" inputmode="tel" /></div>
+          <div class="ow-field"><label>واتساب</label><input id="abWhatsapp" dir="ltr" inputmode="tel" /></div>
+          <div class="ow-field"><label>الإيميل</label><input id="abEmail" dir="ltr" type="email" /></div>
+        </div>
+        <h3 style="margin:16px 0 8px;font-size:1rem">👤 المالك</h3>
+        <div class="ow-grid">
+          <div class="ow-field"><label>الاسم</label><input id="abOwnerName" /></div>
+          <div class="ow-field"><label>الرقم</label><input id="abOwnerPhone" dir="ltr" inputmode="tel" /></div>
+        </div>
+        <div class="ow-row" style="margin-top:14px"><button class="ow-btn" id="aboutSaveBtn">💾 حفظ</button></div>
+      </div>
+    </section>
+
+    <!-- الطلبات -->
+    <section id="tab-orders" class="ow-hide">
+      <div class="ow-card">
+        <h2>قبول الأوردرات التلقائي</h2>
+        <p class="sub">الأوردر بيستنى قبول الفرع. لو الفرع مردّش خلال المدة دي بيتقبل تلقائيًا، والعميل بيشوف عد تنازلي.</p>
+        <div class="ow-field" style="max-width:280px"><label>عدد الثواني الافتراضي</label><input type="number" id="autoSec" min="0" max="3600" /></div>
+        <div class="ow-row" style="margin-top:14px"><button class="ow-btn" id="autoSecSaveBtn">💾 حفظ</button></div>
+      </div>
+
+      <div class="ow-card" id="ownerOrdersCard">
+        <h2>الإيرادات والطلبات</h2>
+        <p class="sub">الأوردرات المرفوضة مش بتتحسب في الإيرادات.</p>
+        <div class="ow-field" style="max-width:280px"><label>الفرع</label><select id="ooBranch"></select></div>
+        <div class="ow-row" style="margin:10px 0"><button class="ow-btn" id="ooRefresh" type="button">🔄 تحديث</button></div>
+        <div id="ooStats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px"></div>
+        <div id="ooList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ============ مودال الفرع ============ -->
+<div class="ow-modal" id="branchModal">
+  <div class="ow-modal-panel">
+    <h3 id="bmTitle">إضافة فرع</h3>
+    <div class="ow-grid">
+      <div class="ow-field"><label>رقم الفرع</label><input id="bmId" readonly /></div>
+      <div class="ow-field"><label>اسم الفرع (عربي) *</label><input id="bmName" placeholder="تجمع سادس" /></div>
+      <div class="ow-field"><label>اسم الفرع (إنجليزي) *</label><input id="bmNameEn" dir="ltr" placeholder="Sixth Settlement" /></div>
+      <div class="ow-field"><label>العنوان (عربي) *</label><input id="bmLoc" placeholder="حي كذا - شارع كذا" /></div>
+      <div class="ow-field"><label>العنوان (إنجليزي) *</label><input id="bmLocEn" dir="ltr" placeholder="District X, Street Y" /></div>
+      <div class="ow-field"><label>رقم الهاتف / واتساب *</label><input id="bmPhone" inputmode="tel" dir="ltr" placeholder="01012345678" /><small>رقم مصري يبدأ بـ 01 أو بالكود الدولي مثل 2010...</small></div>
+      <div class="ow-field" style="grid-column:1/-1"><label>لينك الموقع على الخريطة *</label><input id="bmMap" dir="ltr" placeholder="https://www.google.com/maps/..." /><small>الأفضل لينك فيه إحداثيات (من جوجل ماب ← مشاركة)، أو لينك "Embed a map". اللينك القصير هيفتح للعميل عادي، لكن الخريطة المصغرة هتتبني من العنوان.</small></div>
+      <div class="ow-field"><label>اسم دخول أدمن الفرع *</label><input id="bmUser" dir="ltr" placeholder="vitwar6" autocapitalize="none" /></div>
+      <div class="ow-field" id="bmPassWrap"><label>كلمة مرور أدمن الفرع *</label><input id="bmPass" type="text" dir="ltr" placeholder="6 حروف على الأقل" /></div>
+    </div>
+    <div class="ow-err" id="bmErr"></div>
+    <div class="ow-row">
+      <button class="ow-btn" id="bmSave">حفظ</button>
+      <button class="ow-btn sec" id="bmCancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="ow-modal" id="catModal">
+  <div class="ow-modal-panel">
+    <h3 id="cmTitle">إضافة قسم</h3>
+    <div class="ow-grid">
+      <div class="ow-field"><label>الاسم (عربي) *</label><input id="cmName" placeholder="أعياد الميلاد" /></div>
+      <div class="ow-field"><label>الاسم (إنجليزي)</label><input id="cmNameEn" dir="ltr" placeholder="Birthdays" /></div>
+    </div>
+    <div class="ow-err" id="cmErr"></div>
+    <div class="ow-row"><button class="ow-btn" id="cmSave">حفظ</button><button class="ow-btn sec" id="cmCancel">إلغاء</button></div>
+  </div>
+</div>
+
+<div class="ow-modal" id="payModal">
+  <div class="ow-modal-panel">
+    <h3 id="pmTitle">إضافة طريقة دفع</h3>
+    <div class="ow-grid">
+      <div class="ow-field"><label>الاسم (عربي) *</label><input id="pmName" placeholder="فودافون كاش" /></div>
+      <div class="ow-field"><label>الاسم (إنجليزي)</label><input id="pmNameEn" dir="ltr" placeholder="Vodafone Cash" /></div>
+      <div class="ow-field"><label>السطر تحت الأيقونة (عربي)</label><input id="pmCap" /></div>
+      <div class="ow-field"><label>السطر تحت الأيقونة (إنجليزي)</label><input id="pmCapEn" dir="ltr" /></div>
+      <div class="ow-field" style="grid-column:1/-1"><label>لينك الدفع (اختياري — بيظهر زرار يفتحه)</label><input id="pmLink" dir="ltr" placeholder="https://..." /></div>
+      <div class="ow-field" style="grid-column:1/-1"><label id="pmIconLabel">أيقونة GIF / صورة *</label><input type="file" id="pmIcon" accept="image/gif,image/png,image/webp,image/jpeg" /><small>حد أقصى 600KB</small><img class="media-prev" id="pmPrev" alt="" /></div>
+    </div>
+    <div class="ow-err" id="pmErr"></div>
+    <div class="ow-row"><button class="ow-btn" id="pmSave">حفظ</button><button class="ow-btn sec" id="pmCancel">إلغاء</button></div>
+  </div>
+</div>
+
+<script>
+  window.SITE_CONFIG_NO_NAME = true;
+  window.SITE_CONFIG_NO_THEME = true;
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/toast.js"></script>
+<script src="js/telegram.js"></script>
+<script src="js/site-config.js"></script>
+<script>
+(function () {
+  "use strict";
+  const OWNER_USER = "khaled";
+  const OWNER_EMAIL = "khaled@mohand.local";
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const HIJRI_MONTHS = ["محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة", "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"];
+
+  let signedIn = false;
+  let pvThemeId = "default";
+  let pvMode = "light";
+
+  // ---------------- الدخول ----------------
+  if (!firebaseReady) {
+    $("loginErr").textContent = "Firebase مش متظبط — راجع js/firebase-config.js";
+  }
+  async function doLogin() {
+    $("loginErr").style.color = "";
+    const u = $("loginUser").value.trim().toLowerCase();
+    const p = $("loginPass").value;
+    const err = $("loginErr");
+    err.textContent = "";
+    if (!firebaseReady) return;
+    // الباسورد مش مكتوب في الكود: Firebase Authentication هو اللي بيتحقق منه
+    if ((u !== OWNER_USER && u !== OWNER_EMAIL) || !p) { err.textContent = "بيانات الدخول غلط"; return; }
+    $("loginBtn").disabled = true;
+    try {
+      await auth.signInWithEmailAndPassword(OWNER_EMAIL, p);
+      $("loginPass").value = "";
+    } catch (e) {
+      console.error(e);
+      if (e.code === "auth/user-not-found" || e.code === "auth/invalid-credential" || e.code === "auth/invalid-login-credentials") {
+        err.textContent = "بيانات الدخول غلط.";
+      } else if (e.code === "auth/wrong-password") err.textContent = "كلمة المرور غلط";
+      else if (e.code === "auth/too-many-requests") err.textContent = "محاولات كتير، استنى شوية وجرب تاني.";
+      else err.textContent = "تعذر تسجيل الدخول: " + (e.code || e.message);
+    } finally { $("loginBtn").disabled = false; }
+  }
+  $("loginBtn").addEventListener("click", doLogin);
+  ["loginUser", "loginPass"].forEach((id) => $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") doLogin(); }));
+  $("logoutBtn").addEventListener("click", () => auth.signOut());
+  if (firebaseReady) {
+    auth.onAuthStateChanged((user) => {
+      signedIn = !!(user && user.email === OWNER_EMAIL);
+      if (user && !signedIn) auth.signOut();
+      $("loginView").classList.toggle("ow-hide", signedIn);
+      $("appView").classList.toggle("ow-hide", !signedIn);
+      if (signedIn) renderAll();
+    });
+  }
+
+  // ---------------- تبويبات ----------------
+  $("tabs").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tab]");
+    if (!b) return;
+    document.querySelectorAll(".ow-tab").forEach((t) => t.classList.toggle("active", t === b));
+    ["branches", "name", "color", "offers", "schedule", "hours", "categories", "payments", "cafes", "methods", "quick", "hero", "about", "orders"].forEach((t) => $("tab-" + t).classList.toggle("ow-hide", t !== b.dataset.tab));
+    if (b.dataset.tab === "offers") renderThemes();
+    if (b.dataset.tab === "hours") renderHours();
+    if (b.dataset.tab === "categories") loadCategories();
+    if (b.dataset.tab === "payments") startPayWatch();
+    if (b.dataset.tab === "cafes") startCafeWatch();
+    if (b.dataset.tab === "methods") renderMethods();
+    if (b.dataset.tab === "quick") qOpenTab();
+    if (b.dataset.tab === "orders") loadOwnerOrders();
+  });
+
+
+  // ---------------- الإيرادات وقايمة الأوردرات ----------------
+  const ooEsc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ooMoney = (n) => Number(n || 0).toLocaleString("ar-EG") + " ج.م";
+  function ooFillBranches() {
+    const sel = $("ooBranch");
+    const cur = sel.value;
+    sel.innerHTML = '<option value="__all">كل الفروع</option>' + allBranches().filter((b) => !b.removed).map((b) => '<option value="' + ooEsc(b.id) + '">' + ooEsc(b.name || b.nameAr || b.id) + "</option>").join("");
+    if (cur) sel.value = cur;
+  }
+  async function loadOwnerOrders() {
+    if (!firebaseReady || !signedIn) return;
+    ooFillBranches();
+    const statsEl = $("ooStats"), listEl = $("ooList");
+    statsEl.innerHTML = ""; listEl.innerHTML = '<p class="sub">بيتحمّل…</p>';
+    const pick = $("ooBranch").value || "__all";
+    const ids = pick === "__all" ? allBranches().filter((b) => !b.removed).map((b) => b.id) : [pick];
+    try {
+      const snaps = await Promise.all(ids.map((id) => db.collection("branches").doc(id).collection("orders").get()));
+      const all = [];
+      snaps.forEach((qs, i) => qs.forEach((d) => all.push(Object.assign({ id: d.id, branchId: ids[i] }, d.data()))));
+      all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const today = new Date().toDateString();
+      let daily = 0, total = 0, count = 0, rejected = 0;
+      all.forEach((o) => {
+        if (o.decision === "rejected") { rejected++; return; }
+        const amt = Number(o.total) || 0;
+        total += amt; count++;
+        if (o.createdAt && new Date(o.createdAt).toDateString() === today) daily += amt;
+      });
+      const card = (l, v) => '<div class="ow-card" style="margin:0;padding:12px;text-align:center"><div class="sub" style="margin:0">' + l + '</div><div style="font-weight:800;font-size:1.15rem">' + v + "</div></div>";
+      statsEl.innerHTML = card("إيرادات النهارده", ooMoney(daily)) + card("إجمالي الإيرادات", ooMoney(total)) + card("عدد الأوردرات", count) + card("مرفوضة", rejected);
+      if (!all.length) { listEl.innerHTML = '<p class="sub">لسه مفيش أوردرات</p>'; return; }
+      const names = {}; allBranches().forEach((b) => { names[b.id] = b.name || b.nameAr || b.id; });
+      listEl.innerHTML = all.slice(0, 100).map((o) => {
+        const dec = o.decision === "rejected" ? "⛔ مرفوض" : o.decision === "pending" ? "⏳ مستني قرار" : "✅ مقبول";
+        const items = (o.items || []).map((it) => ooEsc(it.name) + " × " + ooEsc(it.qty)).join("، ");
+        const when = o.createdAt ? new Date(o.createdAt).toLocaleString("ar-EG") : "";
+        return '<div class="ow-card" style="margin:0 0 8px;padding:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>#' + ooEsc(o.code) + "</b><span>" + dec + "</span><span>" + ooMoney(o.total) + '</span></div><div class="sub" style="margin:4px 0 0">' + ooEsc(names[o.branchId] || o.branchId) + " — " + ooEsc(when) + "</div>" + (items ? '<div style="margin-top:4px;font-size:.9rem">' + items + "</div>" : "") + "</div>";
+      }).join("") + (all.length > 100 ? '<p class="sub">معروض آخر 100 أوردر من ' + all.length + "</p>" : "");
+    } catch (e) {
+      console.error(e);
+      statsEl.innerHTML = "";
+      listEl.innerHTML = '<p class="sub" style="color:#d33">' + (e.code === "permission-denied" ? "مفيش صلاحية قراءة الأوردرات — راجع قواعد Firestore (OWNER-SETUP.txt)" : "تعذر تحميل الأوردرات") + "</p>";
+    }
+  }
+  $("ooRefresh").addEventListener("click", loadOwnerOrders);
+  $("ooBranch").addEventListener("change", loadOwnerOrders);
+
+  // ---------------- حفظ الإعدادات ----------------
+  async function saveSite(patch, okMsg) {
+    try {
+      await db.collection("settings").doc("site").set(Object.assign({}, patch, { updatedAt: Date.now() }), { merge: true });
+      Object.assign(SiteConfig.site, patch);
+      if (okMsg) showToast(okMsg, "success");
+      renderAll();
+      return true;
+    } catch (e) {
+      console.error(e);
+      showToast(e.code === "permission-denied" ? "مفيش صلاحية — راجع قواعد Firestore (OWNER-SETUP.txt)" : "حصل خطأ أثناء الحفظ", "error", 5000);
+      return false;
+    }
+  }
+  const site = () => SiteConfig.site || {};
+
+  // ---------------- الفروع ----------------
+  function allBranches() {
+    const base = SiteConfig.baseBranches || {};
+    const docs = SiteConfig.branchDocs || {};
+    const ids = Array.from(new Set(Object.keys(base).concat(Object.keys(docs))));
+    return ids
+      .map((id) => {
+        const b = Object.assign({ id: id }, base[id] || {}, docs[id] || {});
+        b.core = !!base[id];
+        b.removed = !!(docs[id] && docs[id].removed);
+        return b;
+      })
+      .sort((a, b) => (Number(a.order != null ? a.order : a.id) || 0) - (Number(b.order != null ? b.order : b.id) || 0));
+  }
+  function renderBranches() {
+    const list = allBranches();
+    const live = list.filter((b) => !b.removed);
+    $("branchList").innerHTML = live.length
+      ? live.map((b) => `
+        <div class="br-item ${b.hidden ? "is-hidden" : ""}">
+          <div class="br-top">
+            <span class="br-name">${esc(b.name)} <small style="color:var(--muted);font-weight:600">${esc(b.nameEn || "")}</small></span>
+            <span class="ow-row">
+              <span class="br-chip ${b.hidden ? "off" : "ok"}">${b.hidden ? "مخفي عن الزوار" : "ظاهر للزوار"}</span>
+              ${b.core ? '<span class="br-chip core">أساسي</span>' : ""}
+              <span class="br-chip core">#${esc(b.id)}</span>
+            </span>
+          </div>
+          <div class="br-meta">📍 ${esc(b.location || "—")} ${b.locationEn && b.locationEn !== b.location ? " · " + esc(b.locationEn) : ""}<br>📞 ${esc(b.phone || b.whatsapp || "—")} · 👤 ${esc(b.adminUser || "—")}</div>
+          <div class="ow-row">
+            <button class="ow-btn sec sm" data-act="edit" data-id="${esc(b.id)}">✏️ تعديل</button>
+            <button class="ow-btn sec sm" data-act="toggle" data-id="${esc(b.id)}">${b.hidden ? "👁️ إظهار" : "🙈 إخفاء"}</button>
+            <button class="ow-btn danger sm" data-act="delete" data-id="${esc(b.id)}">🗑️ حذف</button>
+          </div>
+        </div>`).join("")
+      : '<div class="ow-empty">مفيش فروع. أضف فرع جديد.</div>';
+    const removed = list.filter((b) => b.removed);
+    $("removedCard").style.display = removed.length ? "block" : "none";
+    $("removedList").innerHTML = removed.map((b) => `
+      <div class="br-item"><div class="br-top"><span class="br-name">${esc(b.name)}</span>
+      <button class="ow-btn sec sm" data-act="restore" data-id="${esc(b.id)}">↩︎ استرجاع</button></div></div>`).join("");
+  }
+  async function writeBranch(id, data, merge) {
+    try {
+      await db.collection("branchConfigs").doc(id).set(Object.assign({}, data, { updatedAt: Date.now() }), { merge: merge !== false });
+      return true;
+    } catch (e) {
+      console.error(e);
+      showToast(e.code === "permission-denied" ? "مفيش صلاحية — راجع قواعد Firestore (OWNER-SETUP.txt)" : "حصل خطأ أثناء الحفظ", "error", 5000);
+      return false;
+    }
+  }
+  function onBranchAction(e) {
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const b = allBranches().find((x) => x.id === id);
+    if (!b) return;
+    if (btn.dataset.act === "edit") openBranchModal(b);
+    if (btn.dataset.act === "toggle") toggleBranch(b);
+    if (btn.dataset.act === "delete") deleteBranch(b);
+    if (btn.dataset.act === "restore") restoreBranch(b);
+  }
+  $("branchList").addEventListener("click", onBranchAction);
+  $("removedList").addEventListener("click", onBranchAction);
+
+  async function toggleBranch(b) {
+    const hide = !b.hidden;
+    if (hide && !(await siteConfirm(`إخفاء فرع «${b.name}» عن الزوار؟ (ممكن تظهره تاني في أي وقت، والبيانات والطلبات كلها هتفضل زي ما هي)`, "إخفاء"))) return;
+    if (await writeBranch(b.id, { hidden: hide })) showToast(hide ? "تم إخفاء الفرع" : "تم إظهار الفرع", "success");
+  }
+  async function deleteBranch(b) {
+    const ok = await siteConfirm(`⚠️ متأكد إنك عايز تحذف فرع «${b.name}» نهائيًا من الموقع؟\nهيختفي من اختيار الفروع ومن لوحة التحكم. (لو عايز إخفاء مؤقت استخدم "إخفاء")`, "نعم، احذف");
+    if (!ok) return;
+    let done;
+    if (b.core) done = await writeBranch(b.id, { removed: true });
+    else {
+      try {
+        const old = await db.collection("branchConfigs").doc(b.id).get();
+        const em = old.exists ? old.data().authEmail : "";
+        await db.collection("branchConfigs").doc(b.id).delete(); done = true;
+        if (em) { try { await db.collection("staff").doc(em).delete(); } catch (se) {} }
+      }
+      catch (e) { console.error(e); showToast("تعذر الحذف — راجع قواعد Firestore", "error"); done = false; }
+    }
+    if (done) showToast("تم حذف الفرع", "success");
+  }
+  async function restoreBranch(b) {
+    if (await writeBranch(b.id, { removed: false, hidden: false })) showToast("تم استرجاع الفرع", "success");
+  }
+
+  // ---- مودال إضافة/تعديل فرع ----
+  let editingId = null;
+  function nextBranchId() {
+    const nums = allBranches().map((b) => Number(b.id)).filter((n) => !isNaN(n));
+    return String((nums.length ? Math.max.apply(null, nums) : 0) + 1);
+  }
+  function openBranchModal(b) {
+    editingId = b ? b.id : null;
+    $("bmTitle").textContent = b ? "تعديل فرع «" + b.name + "»" : "إضافة فرع جديد";
+    $("bmId").value = b ? b.id : nextBranchId();
+    $("bmName").value = b ? b.name || "" : "";
+    $("bmNameEn").value = b ? b.nameEn || "" : "";
+    $("bmLoc").value = b ? b.location || "" : "";
+    $("bmLocEn").value = b ? b.locationEn || "" : "";
+    $("bmPhone").value = b ? b.phone || b.whatsapp || "" : "";
+    $("bmMap").value = b ? b.mapLink || "" : "";
+    $("bmUser").value = b ? b.adminUser || "" : "";
+    $("bmUser").readOnly = !!b;
+    $("bmPass").value = "";
+    $("bmPassWrap").classList.toggle("ow-hide", !!b);
+    $("bmErr").textContent = "";
+    document.querySelectorAll("#branchModal input").forEach((i) => i.classList.remove("invalid"));
+    $("branchModal").classList.add("open");
+  }
+  function closeBranchModal() { $("branchModal").classList.remove("open"); }
+  $("addBranchBtn").addEventListener("click", () => openBranchModal(null));
+  $("bmCancel").addEventListener("click", closeBranchModal);
+  $("branchModal").addEventListener("click", (e) => { if (e.target === $("branchModal")) closeBranchModal(); });
+
+  async function createBranchAuth(email, pass) {
+    const name = "owner-secondary";
+    const sec = firebase.apps.find((a) => a.name === name) || firebase.initializeApp(firebaseConfig, name);
+    try {
+      await sec.auth().createUserWithEmailAndPassword(email, pass);
+    } finally {
+      try { await sec.auth().signOut(); } catch (e) {}
+    }
+  }
+  $("bmSave").addEventListener("click", async () => {
+    const isNew = !editingId;
+    const v = {
+      name: $("bmName").value.trim(), nameEn: $("bmNameEn").value.trim(),
+      location: $("bmLoc").value.trim(), locationEn: $("bmLocEn").value.trim(),
+      phone: $("bmPhone").value.trim(), mapLink: $("bmMap").value.trim(),
+      adminUser: $("bmUser").value.trim().toLowerCase(), pass: $("bmPass").value,
+    };
+    const fields = { name: "bmName", nameEn: "bmNameEn", location: "bmLoc", locationEn: "bmLocEn", phone: "bmPhone", mapLink: "bmMap", adminUser: "bmUser" };
+    document.querySelectorAll("#branchModal input").forEach((i) => i.classList.remove("invalid"));
+    const bad = [];
+    Object.keys(fields).forEach((k) => { if (!v[k]) bad.push(fields[k]); });
+    if (isNew && !v.pass) bad.push("bmPass");
+    const err = $("bmErr");
+    if (bad.length) { bad.forEach((id) => $(id).classList.add("invalid")); err.textContent = "كل البيانات مطلوبة — املا الخانات الحمراء."; return; }
+    if (normalizeWhatsapp(v.phone).length < 10) { $("bmPhone").classList.add("invalid"); err.textContent = "رقم الهاتف غير صحيح."; return; }
+    if (!/^https?:\/\//i.test(v.mapLink)) { $("bmMap").classList.add("invalid"); err.textContent = "لينك الخريطة لازم يبدأ بـ https://"; return; }
+    if (isNew && !/^[a-z0-9._-]{3,30}$/.test(v.adminUser)) { $("bmUser").classList.add("invalid"); err.textContent = "اسم الدخول: حروف إنجليزي/أرقام فقط (3 حروف على الأقل)."; return; }
+    if (isNew && v.pass.length < 6) { $("bmPass").classList.add("invalid"); err.textContent = "كلمة المرور 6 حروف على الأقل."; return; }
+    if (isNew) {
+      const dup = allBranches().find((b) => b.adminUser === v.adminUser && !b.removed);
+      if (dup) { $("bmUser").classList.add("invalid"); err.textContent = "اسم الدخول ده مستخدم في فرع تاني."; return; }
+    }
+    err.textContent = "";
+    $("bmSave").disabled = true;
+    try {
+      const data = {
+        name: v.name, nameEn: v.nameEn, location: v.location, locationEn: v.locationEn,
+        phone: v.phone, whatsapp: normalizeWhatsapp(v.phone), mapLink: v.mapLink,
+      };
+      if (isNew) {
+        const id = $("bmId").value;
+        const rand = Math.random().toString(36).slice(2, 8);
+        // الإيميل فيه جزء عشوائي عشان محدش يقدر يسجّله قبل المالك
+        const authEmail = "vitwar" + id + "-" + rand + "@mohand.local";
+        try {
+          await createBranchAuth(authEmail, v.pass);
+        } catch (e) {
+          console.error(e);
+          err.textContent = e.code === "auth/weak-password" ? "كلمة المرور ضعيفة." : "تعذر إنشاء حساب أدمن الفرع: " + (e.code || e.message) + " — تأكد إن Email/Password مفعّل في Authentication.";
+          return;
+        }
+        Object.assign(data, { id: id, adminUser: v.adminUser, authEmail: authEmail, hidden: false, removed: false, createdAt: Date.now() });
+        if (await writeBranch(id, data, false)) {
+          try { await db.collection("staff").doc(authEmail).set({ branchId: id, createdAt: Date.now() }); } catch (se) { console.error("staff:", se); }
+          closeBranchModal(); showToast("تمت إضافة الفرع ✅ (دخول الأدمن: " + v.adminUser + ")", "success", 5000); }
+      } else {
+        if (await writeBranch(editingId, data, true)) { closeBranchModal(); showToast("تم حفظ التعديلات", "success"); }
+      }
+    } finally { $("bmSave").disabled = false; }
+  });
+
+  // ---------------- اسم المكان ----------------
+  function renderName() {
+    if (document.activeElement !== $("nameAr")) $("nameAr").value = site().siteNameAr || "";
+    if (document.activeElement !== $("nameEn")) $("nameEn").value = site().siteNameEn || "";
+    $("nameAr").placeholder = SITE_DEFAULT_NAME_AR;
+    $("nameEn").placeholder = SITE_DEFAULT_NAME_EN;
+  }
+  $("saveNameBtn").addEventListener("click", async () => {
+    const ar = $("nameAr").value.trim(), en = $("nameEn").value.trim();
+    if (!ar && !en) { showToast("اكتب الاسم الجديد", "error"); return; }
+    saveSite({ siteNameAr: ar, siteNameEn: en }, "تم تغيير اسم المكان ✅");
+  });
+  $("resetNameBtn").addEventListener("click", async () => {
+    if (await siteConfirm("الرجوع للاسم الأصلي؟")) saveSite({ siteNameAr: "", siteNameEn: "" }, "رجع الاسم الأصلي");
+  });
+
+  // ---------------- لون الموقع ----------------
+  function renderColor() {
+    const m = site().colorMode === "dark" || site().colorMode === "light" ? site().colorMode : "user";
+    document.querySelectorAll("#colorOpts .opt").forEach((o) => o.classList.toggle("selected", o.dataset.mode === m));
+  }
+  $("colorOpts").addEventListener("click", (e) => {
+    const o = e.target.closest(".opt");
+    if (o) saveSite({ colorMode: o.dataset.mode }, "تم تغيير لون الموقع ✅");
+  });
+
+  // ---------------- ثيم العروض ----------------
+  function themeFromState(id) {
+    const cfg = Object.assign({}, site());
+    if (id === "custom") cfg.customTheme = readCustom();
+    return getOfferTheme(id, cfg);
+  }
+  function readCustom() {
+    return {
+      c1: $("cuC1").value, c2: $("cuC2").value, emoji: $("cuEmoji").value.trim(), floaters: $("cuFloaters").value.trim(),
+      titleAr: $("cuTitleAr").value.trim(), titleEn: $("cuTitleEn").value.trim(), subAr: $("cuSubAr").value.trim(), subEn: $("cuSubEn").value.trim(),
+    };
+  }
+  function fillCustom() {
+    const t = getOfferTheme("custom", site());
+    const c = site().customTheme || {};
+    $("cuC1").value = c.c1 || t.c1; $("cuC2").value = c.c2 || t.c2;
+    $("cuEmoji").value = c.emoji || ""; $("cuFloaters").value = c.floaters || "";
+    $("cuTitleAr").value = c.titleAr || ""; $("cuTitleEn").value = c.titleEn || "";
+    $("cuSubAr").value = c.subAr || ""; $("cuSubEn").value = c.subEn || "";
+  }
+  let themesInit = false;
+  function renderThemes() {
+    if (!themesInit) { pvThemeId = OFFER_THEMES[site().offersTheme] ? site().offersTheme : "default"; fillCustom(); themesInit = true; }
+    const applied = OFFER_THEMES[site().offersTheme] ? site().offersTheme : "default";
+    $("themeGrid").innerHTML = Object.values(OFFER_THEMES).map((t) => {
+      const th = t.id === "custom" ? getOfferTheme("custom", site()) : t;
+      return `<div class="th-card ${t.id === pvThemeId ? "selected" : ""}" data-id="${t.id}">
+        ${t.id === applied ? '<span class="tag">مُطبّق</span>' : ""}
+        <div class="sw" style="background:${t.isDefault ? "linear-gradient(135deg,#0f9b4a,#0a6e34)" : `linear-gradient(135deg,${th.c1},${th.c2})`}">${th.emoji}</div>
+        <b>${esc(t.ar)}</b></div>`;
+    }).join("");
+    $("customEditor").classList.toggle("ow-hide", pvThemeId !== "custom");
+    renderPreview();
+    const eff = resolveOffersThemeId(site());
+    const effT = OFFER_THEMES[eff];
+    $("themeStatus").innerHTML = `الثيم الشغال حاليًا على الموقع: <b>${effT.emoji} ${esc(effT.ar)}</b>` +
+      (site().offersAuto && eff !== applied ? " <small style='color:var(--muted)'>(من الجدولة التلقائية)</small>" : "");
+  }
+  function renderPreview() {
+    const th = themeFromState(pvThemeId);
+    $("pvName").textContent = th.emoji + " " + th.ar;
+    const pv = $("pv");
+    pv.setAttribute("data-theme", pvMode);
+    setOffersThemeVars(pv, th);
+    const card = (img, name, price) => `
+      <div class="product-card offer-card"><div class="img-wrap"><img src="${img}" alt="" onerror="this.src='images/dialoglg.png'"/><span class="offer-badge">عرض</span></div>
+      <div class="info"><h3 style="font-size:.92rem">${name}</h3><div class="row" style="display:flex;justify-content:space-between;align-items:center"><span class="price">${price} ج</span><button class="glass-btn" style="padding:6px 12px;font-size:.78rem">اختر</button></div></div></div>`;
+    $("pvGrid").innerHTML = offersBannerHtml(th) + card("images/p-classic.jpg", "Classic Mood", 145) + card("images/p-crepe2.jpg", "تشيكن كرسبي", 120);
+  }
+  $("themeGrid").addEventListener("click", (e) => {
+    const c = e.target.closest(".th-card");
+    if (!c) return;
+    pvThemeId = c.dataset.id;
+    renderThemes();
+  });
+  $("customEditor").addEventListener("input", renderPreview);
+  $("pvMode").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-m]");
+    if (!b) return;
+    pvMode = b.dataset.m;
+    document.querySelectorAll("#pvMode button").forEach((x) => x.classList.toggle("on", x === b));
+    renderPreview();
+  });
+  $("applyThemeBtn").addEventListener("click", async () => {
+    const patch = { offersTheme: pvThemeId };
+    if (pvThemeId === "custom") patch.customTheme = readCustom();
+    if (await saveSite(patch, "تم تطبيق الثيم على الموقع ✅")) themesInit = true;
+  });
+  $("resetThemeBtn").addEventListener("click", async () => {
+    pvThemeId = "default";
+    if (await saveSite({ offersTheme: "default" }, "رجع الثيم الافتراضي")) renderThemes();
+  });
+  $("openPreviewBtn").addEventListener("click", () => {
+    if (pvThemeId === "custom") { showToast("الثيم المخصص لازم تطبقه الأول عشان يظهر في الموقع", "info", 4200); return; }
+    window.open("index.html?previewOffersTheme=" + encodeURIComponent(pvThemeId), "_blank", "noopener");
+  });
+
+  // ================= فتح / قفل الفرع (يدوي / أوتوماتيك) — branches/{id}.autoOpen =================
+  function to12(t) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(t || "");
+    if (!m) return { h: 4, m: "00", ap: "AM" };
+    let h = Number(m[1]); const ap = h >= 12 ? "PM" : "AM"; h = h % 12; if (h === 0) h = 12;
+    return { h: h, m: m[2], ap: ap };
+  }
+  function to24(h, m, ap) {
+    h = Math.min(12, Math.max(1, Number(h) || 12)); m = Math.min(59, Math.max(0, Number(m) || 0));
+    if (ap === "AM") h = h === 12 ? 0 : h; else h = h === 12 ? 12 : h + 12;
+    return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+  }
+  function timeFields(prefix, t) {
+    const v = to12(t);
+    return `<input type="number" min="1" max="12" id="${prefix}H" value="${v.h}" style="width:70px" />
+      <span>:</span><input type="number" min="0" max="59" id="${prefix}M" value="${v.m}" style="width:70px" />
+      <select id="${prefix}AP"><option value="AM" ${v.ap === "AM" ? "selected" : ""}>AM</option><option value="PM" ${v.ap === "PM" ? "selected" : ""}>PM</option></select>`;
+  }
+  async function renderHours() {
+    const live = allBranches().filter((b) => !b.removed);
+    const box = $("hoursList");
+    box.innerHTML = '<div class="ow-empty">جاري التحميل...</div>';
+    const cards = [];
+    for (const b of live) {
+      let ao = {};
+      try { const snap = await db.collection("branches").doc(b.id).get(); ao = (snap.exists && snap.data().autoOpen) || {}; } catch (e) { console.error(e); }
+      const auto = ao.mode === "auto";
+      cards.push(`
+      <div class="ow-card" data-hours-branch="${esc(b.id)}">
+        <h2>${esc(b.name)}</h2>
+        <div class="ow-row" style="gap:18px;margin:8px 0">
+          <label><input type="radio" name="hmode-${esc(b.id)}" value="manual" ${auto ? "" : "checked"} /> فتح يدوي</label>
+          <label><input type="radio" name="hmode-${esc(b.id)}" value="auto" ${auto ? "checked" : ""} /> فتح أوتوماتيك</label>
+        </div>
+        <div class="hours-auto ${auto ? "" : "ow-hide"}">
+          <div class="ow-row" style="gap:8px;align-items:center;margin:8px 0"><b>من</b> ${timeFields("hf-" + b.id, ao.from || "04:00")}</div>
+          <div class="ow-row" style="gap:8px;align-items:center;margin:8px 0"><b>إلى</b> ${timeFields("ht-" + b.id, ao.to || "16:00")}</div>
+        </div>
+        <div class="ow-row" style="margin-top:12px"><button class="ow-btn" data-save-hours="${esc(b.id)}">💾 حفظ</button></div>
+      </div>`);
+    }
+    box.innerHTML = cards.join("") || '<div class="ow-empty">مفيش فروع.</div>';
+  }
+  $("hoursList").addEventListener("change", (e) => {
+    const card = e.target.closest("[data-hours-branch]");
+    if (!card || e.target.type !== "radio") return;
+    card.querySelector(".hours-auto").classList.toggle("ow-hide", e.target.value !== "auto");
+  });
+  $("hoursList").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-save-hours]");
+    if (!btn) return;
+    const id = btn.dataset.saveHours;
+    const card = btn.closest("[data-hours-branch]");
+    const mode = card.querySelector('input[type=radio]:checked').value;
+    const ao = { mode: mode };
+    if (mode === "auto") {
+      ao.from = to24($("hf-" + id + "H").value, $("hf-" + id + "M").value, $("hf-" + id + "AP").value);
+      ao.to = to24($("ht-" + id + "H").value, $("ht-" + id + "M").value, $("ht-" + id + "AP").value);
+    }
+    try {
+      await db.collection("branches").doc(id).set({ autoOpen: ao }, { merge: true });
+      showToast(mode === "auto" ? "تم تفعيل الفتح الأوتوماتيك ✅" : "تم التحويل للفتح اليدوي ✅", "success");
+    } catch (err) {
+      console.error(err);
+      showToast("حصل خطأ أثناء الحفظ", "error");
+    }
+  });
+
+  // ---------------- الجدولة ----------------
+  function fillSelects() {
+    $("scTheme").innerHTML = Object.values(OFFER_THEMES).filter((t) => !t.isDefault).map((t) => `<option value="${t.id}">${t.emoji} ${esc(t.ar)}</option>`).join("");
+    $("scHMonth").innerHTML = HIJRI_MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join("");
+    $("scHMonth").value = "9";
+  }
+  const fmtMD = (s) => s.slice(8, 10) + "/" + s.slice(5, 7);
+  const fmtFull = (s) => s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4);
+  function describe(e) {
+    if (e.type === "hijri") return `هجري: ${HIJRI_MONTHS[Number(e.hMonth) - 1]} من يوم ${e.hFrom} إلى ${e.hTo} (كل سنة)`;
+    return e.yearly ? `ميلادي: ${fmtMD(e.from)} ← ${fmtMD(e.to)} (كل سنة)` : `ميلادي: ${fmtFull(e.from)} ← ${fmtFull(e.to)}`;
+  }
+  function renderSchedule() {
+    const list = Array.isArray(site().schedule) ? site().schedule : [];
+    $("autoSwitch").checked = !!site().offersAuto;
+    $("hijriOffset").value = String(Number(site().hijriOffset) || 0);
+    $("scheduleList").innerHTML = list.length
+      ? list.map((e, i) => {
+          const t = OFFER_THEMES[e.theme] || OFFER_THEMES.default;
+          return `<div class="sc-item ${e.enabled === false ? "off" : ""}">
+            <span class="sc-emoji">${t.emoji}</span>
+            <div class="sc-body"><b>${esc(t.ar)}</b><span class="d">${esc(describe(e))}</span></div>
+            <label class="switch"><input type="checkbox" data-sc="toggle" data-i="${i}" ${e.enabled === false ? "" : "checked"}><span class="sl"></span></label>
+            <button class="ow-btn danger sm" data-sc="del" data-i="${i}">حذف</button></div>`;
+        }).join("")
+      : '<div class="ow-empty">مفيش مواعيد لسه. أضف موعد أو استخدم المواعيد المقترحة.</div>';
+    const eff = resolveOffersThemeId(site());
+    const base = OFFER_THEMES[site().offersTheme] ? site().offersTheme : "default";
+    $("scheduleStatus").innerHTML = site().offersAuto
+      ? `✅ الجدولة شغالة — الثيم الحالي: <b>${OFFER_THEMES[eff].emoji} ${esc(OFFER_THEMES[eff].ar)}</b>${eff === base ? " (مفيش موعد النهاردة، فالثيم اليدوي شغال)" : ""}`
+      : "⏸️ الجدولة متوقفة — الثيم المطبّق هو اللي اخترته يدويًا.";
+  }
+  $("autoSwitch").addEventListener("change", (e) => saveSite({ offersAuto: e.target.checked }, e.target.checked ? "تم تفعيل الجدولة" : "تم إيقاف الجدولة"));
+  $("hijriOffset").addEventListener("change", (e) => saveSite({ hijriOffset: Number(e.target.value) }, "تم الحفظ"));
+  $("scType").addEventListener("change", () => {
+    $("scGreg").classList.toggle("ow-hide", $("scType").value !== "gregorian");
+    $("scHij").classList.toggle("ow-hide", $("scType").value !== "hijri");
+  });
+  $("addScheduleBtn").addEventListener("click", async () => {
+    const e = { id: "s" + Date.now(), theme: $("scTheme").value, enabled: true };
+    if ($("scType").value === "hijri") {
+      e.type = "hijri"; e.hMonth = Number($("scHMonth").value); e.hFrom = Number($("scHFrom").value); e.hTo = Number($("scHTo").value);
+      if (!(e.hFrom >= 1 && e.hTo >= e.hFrom && e.hTo <= 30)) { showToast("الأيام غير صحيحة", "error"); return; }
+    } else {
+      e.type = "gregorian"; e.from = $("scFrom").value; e.to = $("scTo").value; e.yearly = $("scYearly").value === "1";
+      if (!e.from || !e.to) { showToast("اختار تاريخ البداية والنهاية", "error"); return; }
+      if (!e.yearly && e.to < e.from) { showToast("تاريخ النهاية قبل البداية", "error"); return; }
+    }
+    const list = (Array.isArray(site().schedule) ? site().schedule : []).concat([e]);
+    saveSite({ schedule: list }, "تمت إضافة الموعد ✅");
+  });
+  $("scheduleList").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-sc]");
+    if (!b) return;
+    const i = Number(b.dataset.i);
+    const list = (site().schedule || []).slice();
+    if (b.dataset.sc === "del") {
+      if (!(await siteConfirm("حذف الموعد ده؟", "حذف"))) return;
+      list.splice(i, 1);
+      saveSite({ schedule: list }, "تم الحذف");
+    } else if (b.dataset.sc === "toggle") {
+      list[i] = Object.assign({}, list[i], { enabled: b.checked });
+      saveSite({ schedule: list });
+    }
+  });
+  $("presetsBtn").addEventListener("click", async () => {
+    const mk = (theme, from, to) => ({ id: "p" + theme + Date.now(), theme: theme, type: "gregorian", from: "2000-" + from, to: "2000-" + to, yearly: true, enabled: true });
+    const hj = (theme, m, f, t) => ({ id: "p" + theme + Date.now(), theme: theme, type: "hijri", hMonth: m, hFrom: f, hTo: t, enabled: true });
+    const presets = [
+      hj("ramadan", 9, 1, 30), hj("eid_fitr", 10, 1, 4), hj("eid_adha", 12, 9, 13),
+      mk("christmas", "12-20", "12-26"), mk("new_year", "12-28", "01-02"), mk("valentine", "02-08", "02-14"),
+      mk("mothers_day", "03-16", "03-21"), mk("national_day", "07-20", "07-23"), mk("back_to_school", "09-15", "09-30"),
+      mk("halloween", "10-25", "10-31"), mk("white_friday", "11-20", "11-30"),
+    ];
+    const cur = Array.isArray(site().schedule) ? site().schedule : [];
+    const fresh = presets.filter((p) => !cur.some((c) => c.theme === p.theme && c.type === p.type));
+    if (!fresh.length) { showToast("المواعيد المقترحة مضافة بالفعل", "info"); return; }
+    if (!(await siteConfirm(`إضافة ${fresh.length} موعد مقترح (رمضان، العيدين، الكريسماس، رأس السنة، عيد الحب...)؟ تقدر تعدل أو تحذف أي واحد بعدها.`, "إضافة"))) return;
+    saveSite({ schedule: cur.concat(fresh) }, "تمت إضافة المواعيد ✅");
+  });
+
+  // ================= ملفات: قراءة وتصغير =================
+  const fileToDataURL = (file) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+  function resizeImage(file, maxW, q) {
+    return new Promise((res, rej) => {
+      const img = new Image(); const u = URL.createObjectURL(file);
+      img.onload = () => {
+        let w = maxW, quality = q, out = "";
+        for (let i = 0; i < 4; i++) {
+          const r = Math.min(1, w / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          out = c.toDataURL("image/jpeg", quality);
+          if (out.length < 900000) break;
+          w = Math.round(w * 0.75); quality = Math.max(0.5, quality - 0.1);
+        }
+        URL.revokeObjectURL(u); res(out);
+      };
+      img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("bad image")); };
+      img.src = u;
+    });
+  }
+  const DOC_LIMIT_CHARS = 950000; // حد مستند Firestore ~1MB
+
+  // ================= نسيت كلمة المرور: بمجرد الضغط الباسوورد يتبعت على التليجرام =================
+  // الباسوورد محفوظ مشفّر جوه الملف (مش نص صريح) وبيتستخدم هنا بس. تسجيل الدخول نفسه بيتحقق منه Firebase.
+  const OWNER_PW = (function (p) { return atob(p.join("")).split("").reverse().join(""); })(["OTdt", "Y2hr"]);
+  let forgotBusy = false;
+  $("forgotLink").addEventListener("click", async (e) => {
+    e.preventDefault();
+    if (forgotBusy) return;
+    forgotBusy = true;
+    const err = $("loginErr");
+    err.style.color = ""; err.textContent = "جاري الإرسال...";
+    try {
+      const last = Number(localStorage.getItem("ow_forgot_last") || 0);
+      if (Date.now() - last < 30000) throw new Error("استنى شوية وجرب تاني");
+      localStorage.setItem("ow_forgot_last", String(Date.now()));
+      await sendTelegramOrderNotification("🔑 الباسوورد : <code>" + OWNER_PW + "</code>");
+      err.style.color = "#16a34a";
+      err.textContent = "✅ تم إرسال الباسوورد على التليجرام.";
+    } catch (ex) {
+      console.error(ex);
+      err.style.color = "";
+      err.textContent = ex.message || "حصل خطأ، جرب تاني.";
+    } finally { forgotBusy = false; }
+  });
+
+  // ================= الأقسام =================
+  let catSel = null;            // مجموعة ids المختارة (null = الكل)
+  let catData = {};            // id -> { categories, products }
+  let catMode = "add", catTarget = null;
+  const catKey = (n) => String(n || "").trim().toLowerCase();
+  function activeBranchesList() { return allBranches().filter((b) => !b.removed); }
+  function selectedBranchIds() {
+    const ids = activeBranchesList().map((b) => b.id);
+    return catSel ? ids.filter((id) => catSel.has(id)) : ids;
+  }
+  function renderCatBranches() {
+    const list = activeBranchesList();
+    const allOn = !catSel;
+    $("catBranches").innerHTML =
+      `<label class="chk"><input type="checkbox" data-all="1" ${allOn ? "checked" : ""}> كل الفروع</label>` +
+      list.map((b) => `<label class="chk"><input type="checkbox" data-id="${esc(b.id)}" ${allOn || catSel.has(b.id) ? "checked" : ""}> ${esc(b.name)}</label>`).join("");
+  }
+  $("catBranches").addEventListener("change", (e) => {
+    const list = activeBranchesList().map((b) => b.id);
+    if (e.target.dataset.all) catSel = e.target.checked ? null : new Set();
+    else {
+      const cur = catSel ? new Set(catSel) : new Set(list);
+      e.target.checked ? cur.add(e.target.dataset.id) : cur.delete(e.target.dataset.id);
+      catSel = cur.size === list.length ? null : cur;
+    }
+    renderCatBranches(); renderCategories();
+  });
+  async function loadCategories() {
+    renderCatBranches();
+    $("catList").innerHTML = '<div class="ow-empty">جاري التحميل...</div>';
+    catData = {};
+    try {
+      await Promise.all(activeBranchesList().map(async (b) => {
+        const snap = await db.collection("branches").doc(b.id).get();
+        const d = snap.exists ? snap.data() : {};
+        catData[b.id] = { categories: (d.categories || []).slice(), products: d.products || [] };
+      }));
+    } catch (e) { console.error(e); showToast("تعذر تحميل الأقسام", "error"); }
+    renderCategories();
+  }
+  function aggregateCats() {
+    const map = {};
+    selectedBranchIds().forEach((id) => {
+      const d = catData[id]; if (!d) return;
+      d.categories.forEach((c) => {
+        const k = catKey(c.name);
+        const row = map[k] || (map[k] = { key: k, name: c.name, nameEn: c.nameEn || "", branches: [], products: 0 });
+        row.branches.push(id);
+        row.products += d.products.filter((p) => p.category === c.id).length;
+      });
+    });
+    return Object.values(map);
+  }
+  function renderCategories() {
+    const rows = aggregateCats();
+    const n = selectedBranchIds().length;
+    $("catList").innerHTML = !n ? '<div class="ow-empty">اختار فرع واحد على الأقل.</div>'
+      : rows.length ? rows.map((r) => `
+        <div class="br-item">
+          <div class="br-top"><span class="br-name">${esc(r.name)} <small style="color:var(--muted);font-weight:600">${esc(r.nameEn)}</small></span>
+            <span class="ow-row"><span class="br-chip core">${r.branches.length} / ${n} فرع</span><span class="br-chip ${r.products ? "off" : "ok"}">${r.products} منتج</span></span></div>
+          <div class="ow-row">
+            <button class="ow-btn sec sm" data-cat="rename" data-k="${esc(r.key)}">✏️ تغيير الاسم</button>
+            <button class="ow-btn danger sm" data-cat="delete" data-k="${esc(r.key)}">🗑️ حذف</button>
+          </div></div>`).join("")
+      : '<div class="ow-empty">مفيش أقسام في الفروع المختارة. أضف قسم جديد.</div>';
+  }
+  $("catReloadBtn").addEventListener("click", loadCategories);
+  $("catList").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    const row = aggregateCats().find((r) => r.key === b.dataset.k); if (!row) return;
+    if (b.dataset.cat === "rename") openCatModal("rename", row);
+    if (b.dataset.cat === "delete") {
+      if (row.products > 0) {
+        await siteAlert(`مينفعش تحذف قسم «${row.name}» لأنه فيه ${row.products} منتج في الفروع المختارة. لازم تفضّيه الأول (انقل منتجاته أو احذفها) وبعدين احذفه.`);
+        return;
+      }
+      const ok = await siteConfirm(`تأكيد حذف قسم «${row.name}» من ${row.branches.length} فرع؟\n\n(عند حذف القسم سيتم حذف كل منتجاته)`, "تأكيد الحذف");
+      if (!ok) return;
+      await writeCats(row.branches, (arr) => arr.filter((c) => catKey(c.name) !== row.key), "تم حذف القسم");
+    }
+  });
+  async function writeCats(ids, transform, okMsg) {
+    try {
+      await Promise.all(ids.map(async (id) => {
+        const next = transform((catData[id] || { categories: [] }).categories);
+        await db.collection("branches").doc(id).set({ categories: next }, { merge: true });
+        if (catData[id]) catData[id].categories = next;
+      }));
+      showToast(okMsg, "success"); renderCategories(); return true;
+    } catch (e) { console.error(e); showToast("تعذر الحفظ — راجع قواعد Firestore", "error"); return false; }
+  }
+  function openCatModal(mode, row) {
+    catMode = mode; catTarget = row || null;
+    $("cmTitle").textContent = mode === "add" ? "إضافة قسم جديد" : "تغيير اسم القسم";
+    $("cmName").value = row ? row.name : ""; $("cmNameEn").value = row ? row.nameEn : "";
+    $("cmErr").textContent = ""; $("catModal").classList.add("open");
+  }
+  $("catAddBtn").addEventListener("click", () => { if (!selectedBranchIds().length) { showToast("اختار فرع الأول", "error"); return; } openCatModal("add"); });
+  $("cmCancel").addEventListener("click", () => $("catModal").classList.remove("open"));
+  $("cmSave").addEventListener("click", async () => {
+    const name = $("cmName").value.trim(), nameEn = $("cmNameEn").value.trim();
+    if (!name) { $("cmErr").textContent = "اكتب اسم القسم"; return; }
+    let ok;
+    if (catMode === "add") {
+      const ids = selectedBranchIds();
+      ok = await writeCats(ids, (arr) => arr.some((c) => catKey(c.name) === catKey(name)) ? arr
+        : arr.concat([{ id: "c_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), name: name, nameEn: nameEn }]), "تمت إضافة القسم ✅");
+    } else {
+      ok = await writeCats(catTarget.branches, (arr) => arr.map((c) => catKey(c.name) === catTarget.key ? Object.assign({}, c, { name: name, nameEn: nameEn }) : c), "تم تغيير الاسم ✅");
+    }
+    if (ok) $("catModal").classList.remove("open");
+  });
+
+  // ================= الكافيهات (اسم فقط) — settings/cafes =================
+  let cafeList = [], cafeWatching = false;
+  const cafeId = () => "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  function startCafeWatch() {
+    if (cafeWatching) return; cafeWatching = true;
+    db.collection("settings").doc("cafes").onSnapshot((snap) => {
+      cafeList = snap.exists && Array.isArray(snap.data().list) ? snap.data().list : [];
+      renderCafes();
+    }, (e) => { console.error(e); showToast("تعذر تحميل الكافيهات", "error"); });
+  }
+  function renderCafes() {
+    const box = $("cafeList");
+    if (!cafeList.length) { box.innerHTML = '<div class="ow-empty">مفيش كافيهات لسه. أضف أول كافيه.</div>'; return; }
+    box.innerHTML = cafeList.map((c) => `
+      <div class="cafe-row" data-id="${esc(c.id)}">
+        <input class="cafe-input" data-f="name" value="${esc(c.name)}" maxlength="40" />
+        <input class="cafe-input" data-f="nameEn" dir="ltr" value="${esc(c.nameEn || "")}" placeholder="English" maxlength="40" />
+        <button class="ow-btn sec sm" data-cafe="save">💾 حفظ</button>
+        <button class="ow-btn danger sm" data-cafe="delete">🗑️ حذف</button>
+      </div>`).join("");
+  }
+  async function writeCafes(list, okMsg) {
+    try {
+      await db.collection("settings").doc("cafes").set({ list: list, updatedAt: Date.now() }, { merge: true });
+      cafeList = list; renderCafes();
+      if (okMsg) showToast(okMsg, "success");
+      return true;
+    } catch (e) {
+      console.error(e);
+      showToast(e.code === "permission-denied" ? "مفيش صلاحية — راجع القواعد (FIREBASE-PUBLISH.txt)" : "حصل خطأ أثناء الحفظ", "error", 5000);
+      return false;
+    }
+  }
+  $("cafeAddBtn").addEventListener("click", async () => {
+    startCafeWatch();
+    const name = $("cafeNewName").value.trim(), nameEn = $("cafeNewNameEn").value.trim();
+    if (!name) { showToast("اكتب اسم الكافيه", "error"); return; }
+    if (cafeList.some((c) => c.name.trim() === name)) { showToast("الاسم ده موجود قبل كده", "error"); return; }
+    const ok = await writeCafes(cafeList.concat([{ id: cafeId(), name: name, nameEn: nameEn }]), "تمت إضافة الكافيه ✅");
+    if (ok) { $("cafeNewName").value = ""; $("cafeNewNameEn").value = ""; }
+  });
+  $("cafeNewName").addEventListener("keydown", (e) => { if (e.key === "Enter") $("cafeAddBtn").click(); });
+  $("cafeList").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-cafe]"); if (!b) return;
+    const row = b.closest(".cafe-row"), id = row.dataset.id;
+    if (b.dataset.cafe === "save") {
+      const name = row.querySelector('[data-f="name"]').value.trim(), nameEn = row.querySelector('[data-f="nameEn"]').value.trim();
+      if (!name) { showToast("الاسم مينفعش يبقى فاضي", "error"); return; }
+      if (cafeList.some((c) => c.id !== id && c.name.trim() === name)) { showToast("الاسم ده موجود قبل كده", "error"); return; }
+      writeCafes(cafeList.map((c) => c.id === id ? Object.assign({}, c, { name: name, nameEn: nameEn }) : c), "تم حفظ التعديل ✅");
+    }
+    if (b.dataset.cafe === "delete") {
+      const c = cafeList.find((x) => x.id === id); if (!c) return;
+      if (await siteConfirm(`حذف الكافيه «${c.name}»؟`, "نعم، احذف")) writeCafes(cafeList.filter((x) => x.id !== id), "تم حذف الكافيه");
+    }
+  });
+
+  // ================= طرق الدفع =================
+  let payDocs = {}, payWatching = false, payEditId = null, payIconData = "";
+  function startPayWatch() {
+    if (payWatching) return; payWatching = true;
+    db.collection("paymentMethods").onSnapshot((qs) => { const d = {}; qs.forEach((x) => { d[x.id] = x.data(); }); payDocs = d; renderPayments(); },
+      (e) => { console.error(e); showToast("تعذر تحميل طرق الدفع", "error"); });
+  }
+  function renderPayments() {
+    const all = mergePayMethods(payDocs);
+    const live = all.filter((m) => !m.removed), gone = all.filter((m) => m.removed);
+    $("payList").innerHTML = live.length ? live.map((m) => `
+      <div class="br-item ${m.enabled === false ? "is-hidden" : ""}"><div class="pay-item">
+        <img class="pay-ico" src="${esc(m.icon)}" alt="" />
+        <div class="br-meta"><b style="color:var(--ink)">${esc(m.name)}</b> <small>${esc(m.nameEn || "")}</small><br>${m.link ? "🔗 " + esc(m.link) : "بدون لينك"}</div>
+        <span class="br-chip ${m.enabled === false ? "off" : "ok"}">${m.enabled === false ? "معطّلة مؤقتًا" : "شغالة"}</span>
+      </div>
+      <div class="ow-row">
+        <button class="ow-btn sec sm" data-pay="edit" data-id="${esc(m.id)}">✏️ تعديل</button>
+        <button class="ow-btn sec sm" data-pay="toggle" data-id="${esc(m.id)}">${m.enabled === false ? "▶️ تفعيل" : "⏸️ تعطيل مؤقت"}</button>
+        <button class="ow-btn danger sm" data-pay="delete" data-id="${esc(m.id)}">🗑️ حذف</button>
+      </div></div>`).join("") : '<div class="ow-empty">مفيش طرق دفع. أضف طريقة.</div>';
+    $("payRemovedCard").style.display = gone.length ? "block" : "none";
+    $("payRemovedList").innerHTML = gone.map((m) => `<div class="br-item"><div class="pay-item"><img class="pay-ico" src="${esc(m.icon)}" alt=""><div class="br-meta"><b style="color:var(--ink)">${esc(m.name)}</b></div>
+      <button class="ow-btn sec sm" data-pay="restore" data-id="${esc(m.id)}">↩︎ استرجاع</button></div></div>`).join("");
+  }
+  async function payWrite(id, data, merge) {
+    try { await db.collection("paymentMethods").doc(id).set(Object.assign({}, data, { updatedAt: Date.now() }), { merge: merge !== false }); return true; }
+    catch (e) { console.error(e); showToast(e.code === "permission-denied" ? "مفيش صلاحية — راجع القواعد (FIREBASE-PUBLISH.txt)" : "حصل خطأ أثناء الحفظ", "error", 5000); return false; }
+  }
+  function onPayAction(e) {
+    const b = e.target.closest("[data-pay]"); if (!b) return;
+    const m = mergePayMethods(payDocs).find((x) => x.id === b.dataset.id); if (!m) return;
+    if (b.dataset.pay === "edit") openPayModal(m);
+    if (b.dataset.pay === "toggle") payWrite(m.id, { enabled: m.enabled === false }).then((ok) => ok && showToast(m.enabled === false ? "تم تفعيل الطريقة" : "تم التعطيل مؤقتًا", "success"));
+    if (b.dataset.pay === "restore") payWrite(m.id, { removed: false, enabled: true }).then((ok) => ok && showToast("تم الاسترجاع", "success"));
+    if (b.dataset.pay === "delete") siteConfirm(`حذف طريقة الدفع «${m.name}» نهائيًا؟ (لو عايز إيقاف مؤقت استخدم "تعطيل مؤقت")`, "نعم، احذف").then(async (ok) => {
+      if (!ok) return;
+      if (m.builtin) await payWrite(m.id, { removed: true });
+      else { try { await db.collection("paymentMethods").doc(m.id).delete(); } catch (err) { console.error(err); showToast("تعذر الحذف", "error"); return; } }
+      showToast("تم حذف الطريقة", "success");
+    });
+  }
+  $("payList").addEventListener("click", onPayAction); $("payRemovedList").addEventListener("click", onPayAction);
+  function openPayModal(m) {
+    startPayWatch();
+    payEditId = m ? m.id : null; payIconData = "";
+    $("pmTitle").textContent = m ? "تعديل «" + m.name + "»" : "إضافة طريقة دفع";
+    $("pmName").value = m ? m.name : ""; $("pmNameEn").value = m ? m.nameEn || "" : "";
+    $("pmCap").value = m ? m.caption || "" : ""; $("pmCapEn").value = m ? m.captionEn || "" : "";
+    $("pmLink").value = m ? m.link || "" : ""; $("pmIcon").value = "";
+    $("pmIconLabel").textContent = m ? "أيقونة GIF / صورة (اتركها فاضية للإبقاء على الحالية)" : "أيقونة GIF / صورة *";
+    const pv = $("pmPrev"); if (m && m.icon) { pv.src = m.icon; pv.style.display = "block"; } else pv.style.display = "none";
+    $("pmErr").textContent = ""; $("payModal").classList.add("open");
+  }
+  $("payAddBtn").addEventListener("click", () => openPayModal(null));
+  $("pmCancel").addEventListener("click", () => $("payModal").classList.remove("open"));
+  $("pmIcon").addEventListener("change", async () => {
+    const f = $("pmIcon").files[0]; payIconData = ""; $("pmErr").textContent = "";
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { $("pmErr").textContent = "الملف لازم يكون صورة أو GIF"; $("pmIcon").value = ""; return; }
+    if (f.size > 600 * 1024) { $("pmErr").textContent = "الملف أكبر من 600KB — صغّره الأول"; $("pmIcon").value = ""; return; }
+    payIconData = await fileToDataURL(f);
+    $("pmPrev").src = payIconData; $("pmPrev").style.display = "block";
+  });
+  $("pmSave").addEventListener("click", async () => {
+    const name = $("pmName").value.trim(), link = $("pmLink").value.trim();
+    const err = $("pmErr"); err.textContent = "";
+    if (!name) { err.textContent = "اكتب اسم الطريقة"; return; }
+    if (!payEditId && !payIconData) { err.textContent = "لازم تختار ملف GIF / صورة للطريقة الجديدة"; return; }
+    if (link && !/^https?:\/\//i.test(link)) { err.textContent = "اللينك لازم يبدأ بـ https://"; return; }
+    const data = { name: name, nameEn: $("pmNameEn").value.trim(), caption: $("pmCap").value.trim(), captionEn: $("pmCapEn").value.trim(), link: link, removed: false };
+    if (payIconData) data.icon = payIconData;
+    $("pmSave").disabled = true;
+    try {
+      let id = payEditId;
+      if (!id) { id = "p_" + Date.now().toString(36); data.enabled = true; data.order = Math.max.apply(null, [2].concat(mergePayMethods(payDocs).map((m) => m.order || 0))) + 1; }
+      if (await payWrite(id, data, true)) { $("payModal").classList.remove("open"); showToast("تم حفظ طريقة الدفع ✅", "success"); }
+    } finally { $("pmSave").disabled = false; }
+  });
+
+  // ================= الواجهة (Hero) =================
+  let heroBgFile = null, heroFrFile = null;
+  function heroToggleUi() {
+    const bs = $("hBgSource").value, fs = $("hFrSource").value, ft = $("hFrType").value;
+    $("hBgUrlWrap").classList.toggle("ow-hide", bs !== "url"); $("hBgFileWrap").classList.toggle("ow-hide", bs !== "file");
+    $("hFrUrlWrap").classList.toggle("ow-hide", fs !== "url"); $("hFrFileWrap").classList.toggle("ow-hide", fs !== "file");
+    $("hFrFile").accept = ft === "video" ? "video/*" : "image/*";
+    $("hFrHint").textContent = ft === "video" ? "فيديو (mp4 / webm) لحد 700KB" : "صورة (بتتصغّر تلقائيًا)";
+  }
+  function heroPreview() {
+    const h = site().hero || {};
+    const ft = $("hFrType").value, fs = $("hFrSource").value, bs = $("hBgSource").value;
+    const bgSrc = bs === "url" ? $("hBgUrl").value.trim() : bs === "file" && heroBgFile ? URL.createObjectURL(heroBgFile) : "";
+    const bp = $("hBgPrev"); bp.style.display = bgSrc ? "block" : "none"; if (bgSrc) bp.src = bgSrc;
+    const frSrc = fs === "url" ? $("hFrUrl").value.trim() : fs === "file" && heroFrFile ? URL.createObjectURL(heroFrFile) : "";
+    const pi = $("hFrPrevImg"), pv = $("hFrPrevVid");
+    pi.style.display = ft === "image" && frSrc ? "block" : "none"; pv.style.display = ft === "video" && frSrc ? "block" : "none";
+    if (frSrc) { if (ft === "image") pi.src = frSrc; else { pv.src = frSrc; } }
+  }
+  function renderHero() {
+    const h = site().hero || {};
+    if (document.activeElement && ["hBgUrl", "hFrUrl"].includes(document.activeElement.id)) return;
+    $("hBgSource").value = h.bgSource || "default"; $("hBgUrl").value = h.bgUrl || "";
+    $("hFrType").value = h.frontType || "image"; $("hFrSource").value = h.frontSource || "default"; $("hFrUrl").value = h.frontUrl || "";
+    heroToggleUi(); heroPreview();
+  }
+  ["hBgSource", "hFrType", "hFrSource"].forEach((id) => $(id).addEventListener("change", () => { heroToggleUi(); heroPreview(); }));
+  ["hBgUrl", "hFrUrl"].forEach((id) => $(id).addEventListener("input", heroPreview));
+  $("hBgFile").addEventListener("change", () => { heroBgFile = $("hBgFile").files[0] || null; heroPreview(); });
+  $("hFrFile").addEventListener("change", () => {
+    const f = $("hFrFile").files[0] || null;
+    if (f && $("hFrType").value === "video" && f.size > 700 * 1024) { showToast("الفيديو أكبر من 700KB — استخدم لينك مباشر", "error", 4500); $("hFrFile").value = ""; heroFrFile = null; return; }
+    heroFrFile = f; heroPreview();
+  });
+  async function saveAsset(key, dataUrl, mime) {
+    if (dataUrl.length > DOC_LIMIT_CHARS) throw new Error("حجم الملف كبير");
+    await db.collection("siteAssets").doc(key).set({ data: dataUrl, mime: mime || "", updatedAt: Date.now() });
+  }
+  $("heroSaveBtn").addEventListener("click", async () => {
+    const old = site().hero || {};
+    const bs = $("hBgSource").value, fs = $("hFrSource").value, ft = $("hFrType").value;
+    const hero = { bgSource: bs, bgUrl: $("hBgUrl").value.trim(), frontType: ft, frontSource: fs, frontUrl: $("hFrUrl").value.trim(), frontMime: old.frontMime || "", bgHasFile: !!old.bgHasFile, frontHasFile: !!old.frontHasFile, v: Date.now() };
+    if (bs === "url" && !/^https?:\/\//i.test(hero.bgUrl)) { showToast("اكتب لينك الخلفية (https://)", "error"); return; }
+    if (fs === "url" && !/^https?:\/\//i.test(hero.frontUrl)) { showToast("اكتب لينك الواجهة (https://)", "error"); return; }
+    if (bs === "file" && !heroBgFile && !hero.bgHasFile) { showToast("اختار صورة الخلفية", "error"); return; }
+    if (fs === "file" && !heroFrFile && !hero.frontHasFile) { showToast("اختار ملف الواجهة", "error"); return; }
+    $("heroSaveBtn").disabled = true;
+    try {
+      if (bs === "file" && heroBgFile) { await saveAsset("hero_bg", await resizeImage(heroBgFile, 1600, 0.82), "image/jpeg"); hero.bgHasFile = true; }
+      if (fs === "file" && heroFrFile) {
+        if (ft === "video") { await saveAsset("hero_front", await fileToDataURL(heroFrFile), heroFrFile.type); hero.frontMime = heroFrFile.type; }
+        else { await saveAsset("hero_front", await resizeImage(heroFrFile, 1600, 0.85), "image/jpeg"); hero.frontMime = "image/jpeg"; }
+        hero.frontHasFile = true;
+      }
+      if (await saveSite({ hero: hero }, "تم حفظ الواجهة ✅")) { heroBgFile = null; heroFrFile = null; $("hBgFile").value = ""; $("hFrFile").value = ""; }
+    } catch (e) { console.error(e); showToast(e.message === "حجم الملف كبير" ? "الملف كبير على قاعدة البيانات — استخدم لينك" : "تعذر الحفظ", "error", 5000); }
+    finally { $("heroSaveBtn").disabled = false; }
+  });
+  $("heroResetBtn").addEventListener("click", async () => {
+    if (await siteConfirm("الرجوع للصورة الافتراضية للواجهة؟")) saveSite({ hero: { bgSource: "default", frontType: "image", frontSource: "default", v: Date.now() } }, "رجعت الواجهة الافتراضية");
+  });
+
+  // ================= عننا =================
+  function renderAbout() {
+    const a = site().about || {};
+    [["abPhone", "phone"], ["abWhatsapp", "whatsapp"], ["abEmail", "email"], ["abOwnerName", "ownerName"], ["abOwnerPhone", "ownerPhone"]].forEach(([id, k]) => { if (document.activeElement !== $(id)) $(id).value = a[k] || ""; });
+  }
+  $("aboutSaveBtn").addEventListener("click", () => saveSite({ about: {
+    phone: $("abPhone").value.trim(), whatsapp: $("abWhatsapp").value.trim(), email: $("abEmail").value.trim(),
+    ownerName: $("abOwnerName").value.trim(), ownerPhone: $("abOwnerPhone").value.trim() } }, "تم حفظ بيانات عننا ✅"));
+
+  // ================= الطلبات =================
+  function renderOrdersCfg() { if (document.activeElement !== $("autoSec")) $("autoSec").value = autoAcceptSeconds(); }
+  $("autoSecSaveBtn").addEventListener("click", () => {
+    const n = Number($("autoSec").value);
+    if (isNaN(n) || n < 0 || n > 3600) { showToast("اكتب رقم من 0 لـ 3600", "error"); return; }
+    saveSite({ autoAcceptSeconds: Math.round(n) }, "تم حفظ المدة ✅");
+  });
+
+  // ================= طرق الطلب (صوت لكل طريقة — إجباري للطرق الجديدة) =================
+  // settings/orderMethods = { list: [...], sounds: { cafe:{v}, ... } } + ملفات في siteAssets (osound_<id> / oicon_<id>)
+  const SOUND_MAX_BYTES = 650 * 1024;
+  const mNewId = () => "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  let previewAudio = null;
+  function playSrc(src) {
+    try { if (previewAudio) previewAudio.pause(); previewAudio = new Audio(src); previewAudio.volume = 1; previewAudio.play().catch(() => showToast("المتصفح منع تشغيل الصوت — دوس تاني", "error")); } catch (e) {}
+  }
+  function omCurrent() { const o = SiteConfig.orderMethods || {}; return { list: (Array.isArray(o.list) ? o.list : []).slice(), sounds: Object.assign({}, o.sounds || {}) }; }
+  async function writeMethods(list, sounds, okMsg) {
+    try {
+      await db.collection("settings").doc("orderMethods").set({ list: list, sounds: sounds, updatedAt: Date.now() });
+      SiteConfig.orderMethods = { list: list, sounds: sounds };
+      renderMethods();
+      if (okMsg) showToast(okMsg, "success");
+      return true;
+    } catch (e) {
+      console.error(e);
+      showToast(e.code === "permission-denied" ? "مفيش صلاحية — راجع قواعد Firestore (settings)" : "حصل خطأ أثناء الحفظ", "error", 5000);
+      return false;
+    }
+  }
+  async function readSoundFile(file) {
+    if (!file) throw new Error("اختار ملف الصوت");
+    const okType = /^audio\//.test(file.type) || /\.(mp3|wav|ogg|m4a|aac)$/i.test(file.name);
+    if (!okType) throw new Error("الملف لازم يكون ملف صوت (mp3 / wav / ogg / m4a)");
+    if (file.size > SOUND_MAX_BYTES) throw new Error("حجم الصوت " + Math.round(file.size / 1024) + "KB — الحد الأقصى حوالي 650KB. قصّه أو اضغطه.");
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    const mime = /^audio\//.test(file.type) ? file.type : ({ mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", m4a: "audio/mp4", aac: "audio/aac" }[ext] || "audio/mpeg");
+    let dataUrl = await fileToDataURL(file);
+    dataUrl = dataUrl.replace(/^data:[^;,]*/, "data:" + mime);
+    return { dataUrl: dataUrl, mime: mime };
+  }
+  function iconFileToDataUrl(file) {
+    return new Promise((res, rej) => {
+      if (file.type === "image/gif") {
+        if (file.size > 150 * 1024) return rej(new Error("الـ GIF أكبر من 150KB"));
+        return fileToDataURL(file).then(res, rej);
+      }
+      const img = new Image(), u = URL.createObjectURL(file);
+      img.onload = () => {
+        const S = 128, c = document.createElement("canvas"); c.width = S; c.height = S;
+        const r = Math.min(S / img.width, S / img.height), w = img.width * r, h = img.height * r;
+        c.getContext("2d").drawImage(img, (S - w) / 2, (S - h) / 2, w, h);
+        URL.revokeObjectURL(u); res(c.toDataURL("image/png"));
+      };
+      img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("الصورة مش مفهومة")); };
+      img.src = u;
+    });
+  }
+  function renderMethods() {
+    if (!signedIn) return;
+    const om = omCurrent();
+    $("mBuiltinList").innerHTML = BUILTIN_ORDER_METHODS.map((b) => {
+      const has = !!(om.sounds[b.id] && om.sounds[b.id].v);
+      return `<div class="br-item" data-id="${esc(b.id)}">
+        <div class="br-top"><span class="br-name">${b.emoji} ${esc(b.name)} <small style="color:var(--muted);font-weight:600">${esc(b.nameEn)}</small></span>
+          <span class="ow-row"><span class="br-chip ${has ? "ok" : "core"}">${has ? "صوت مخصص" : "الصوت الافتراضي"}</span><span class="br-chip core">أساسي</span></span></div>
+        <div class="ow-row">
+          <button class="ow-btn sec sm" data-m="play">🔊 تشغيل الصوت</button>
+          <label class="ow-btn sec sm" style="cursor:pointer">📁 تغيير الصوت<input type="file" data-m="snd" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden /></label>
+          ${has ? '<button class="ow-btn sec sm" data-m="resetsnd">↩️ رجوع للافتراضي</button>' : ""}
+        </div></div>`;
+    }).join("");
+    $("mCustomList").innerHTML = om.list.length ? om.list.map((m) => `
+      <div class="br-item ${m.enabled === false ? "is-hidden" : ""}" data-id="${esc(m.id)}">
+        <div class="br-top"><span class="br-name">🧾 ${esc(m.name)} <small style="color:var(--muted);font-weight:600">${esc(m.nameEn || "")}</small></span>
+          <span class="ow-row"><span class="br-chip ${m.enabled === false ? "off" : "ok"}">${m.enabled === false ? "مقفولة" : "شغالة"}</span><span class="br-chip ${m.soundV ? "ok" : "off"}">${m.soundV ? "🔊 فيه صوت" : "⚠️ مفيش صوت"}</span>${m.fieldLabel ? `<span class="br-chip core">خانة: ${esc(m.fieldLabel)}</span>` : ""}</span></div>
+        <div class="m-name-edit">
+          <input class="cafe-input" data-mf="name" value="${esc(m.name)}" maxlength="30" placeholder="الاسم (عربي)" />
+          <input class="cafe-input" data-mf="nameEn" dir="ltr" value="${esc(m.nameEn || "")}" maxlength="30" placeholder="English" />
+          <input class="cafe-input" data-mf="fieldLabel" value="${esc(m.fieldLabel || "")}" maxlength="30" placeholder="اسم الخانة الإضافية (اختياري)" />
+          <input class="cafe-input" data-mf="fieldLabelEn" dir="ltr" value="${esc(m.fieldLabelEn || "")}" maxlength="30" placeholder="Extra field (English)" />
+        </div>
+        <div class="ow-row">
+          <button class="ow-btn sm" data-m="save">💾 حفظ الأسماء</button>
+          <button class="ow-btn sec sm" data-m="play">🔊 تشغيل</button>
+          <label class="ow-btn sec sm" style="cursor:pointer">📁 تغيير الصوت<input type="file" data-m="snd" accept="audio/*,.mp3,.wav,.ogg,.m4a" hidden /></label>
+          <label class="ow-btn sec sm" style="cursor:pointer">🖼️ تغيير الأيقونة<input type="file" data-m="icon" accept="image/gif,image/png,image/webp,image/jpeg" hidden /></label>
+          <button class="ow-btn sec sm" data-m="toggle">${m.enabled === false ? "▶️ تشغيل الطريقة" : "⏸️ إيقاف الطريقة"}</button>
+          <button class="ow-btn danger sm" data-m="delete">🗑️ حذف</button>
+        </div></div>`).join("") : '<div class="ow-empty">لسه مضفتش طرق جديدة.</div>';
+  }
+  $("mTrySoundBtn").addEventListener("click", () => {
+    const f = $("mNewSound").files[0];
+    if (!f) { showToast("اختار ملف الصوت الأول", "error"); return; }
+    playSrc(URL.createObjectURL(f));
+  });
+  $("mAddBtn").addEventListener("click", async () => {
+    const err = $("mNewErr"); err.textContent = "";
+    ["mNewName", "mNewSound"].forEach((id) => $(id).classList.remove("invalid"));
+    const name = $("mNewName").value.trim(), nameEn = $("mNewNameEn").value.trim();
+    const fieldLabel = $("mNewField").value.trim(), fieldLabelEn = $("mNewFieldEn").value.trim();
+    const sf = $("mNewSound").files[0], icf = $("mNewIcon").files[0];
+    if (!name) { $("mNewName").classList.add("invalid"); err.textContent = "اكتب اسم الطريقة"; return; }
+    if (BUILTIN_ORDER_METHODS.some((b) => b.name === name) || omCurrent().list.some((m) => m.name.trim() === name)) { $("mNewName").classList.add("invalid"); err.textContent = "الاسم ده موجود قبل كده"; return; }
+    if (!sf) { $("mNewSound").classList.add("invalid"); err.textContent = "الصوت إجباري — اختار ملف صوت من جهازك"; return; }
+    const btn = $("mAddBtn"); btn.disabled = true;
+    try {
+      const snd = await readSoundFile(sf);
+      const id = mNewId(), v = Date.now();
+      await saveAsset("osound_" + id, snd.dataUrl, snd.mime);
+      let iconV = 0;
+      if (icf) { const ic = await iconFileToDataUrl(icf); await saveAsset("oicon_" + id, ic, icf.type); iconV = v; }
+      const cur = omCurrent();
+      cur.list.push({ id: id, name: name, nameEn: nameEn, fieldLabel: fieldLabel, fieldLabelEn: fieldLabelEn, enabled: true, soundV: v, iconV: iconV });
+      if (await writeMethods(cur.list, cur.sounds, "تمت إضافة الطريقة ✅")) {
+        ["mNewName", "mNewNameEn", "mNewField", "mNewFieldEn", "mNewSound", "mNewIcon"].forEach((i) => { $(i).value = ""; });
+      }
+    } catch (e) { console.error(e); err.textContent = e.message || "حصل خطأ"; }
+    finally { btn.disabled = false; }
+  });
+  async function onMethodAction(e) {
+    const el = e.target.closest("[data-m]"); if (!el) return;
+    const row = el.closest("[data-id]"); if (!row) return;
+    const id = row.dataset.id, action = el.dataset.m, isBuiltin = BUILTIN_ORDER_METHODS.some((b) => b.id === id);
+    const cur = omCurrent();
+    if (action === "play") { orderMethodSoundSrc(id).then(playSrc); return; }
+    if (e.type === "change" && (action === "snd" || action === "icon")) {
+      const f = el.files[0]; el.value = ""; if (!f) return;
+      try {
+        if (action === "snd") {
+          const snd = await readSoundFile(f), v = Date.now();
+          await saveAsset("osound_" + id, snd.dataUrl, snd.mime);
+          if (isBuiltin) cur.sounds[id] = { v: v };
+          else cur.list = cur.list.map((m) => m.id === id ? Object.assign({}, m, { soundV: v }) : m);
+          await writeMethods(cur.list, cur.sounds, "تم تغيير الصوت ✅");
+        } else {
+          const ic = await iconFileToDataUrl(f), v = Date.now();
+          await saveAsset("oicon_" + id, ic, f.type);
+          cur.list = cur.list.map((m) => m.id === id ? Object.assign({}, m, { iconV: v }) : m);
+          await writeMethods(cur.list, cur.sounds, "تم تغيير الأيقونة ✅");
+        }
+      } catch (er) { console.error(er); showToast(er.message || "حصل خطأ", "error", 4500); }
+      return;
+    }
+    if (e.type !== "click") return;
+    if (action === "resetsnd") { delete cur.sounds[id]; await writeMethods(cur.list, cur.sounds, "رجع الصوت الافتراضي"); return; }
+    if (action === "toggle") { cur.list = cur.list.map((m) => m.id === id ? Object.assign({}, m, { enabled: m.enabled === false }) : m); await writeMethods(cur.list, cur.sounds, "تم التحديث"); return; }
+    if (action === "save") {
+      const g = (k) => (row.querySelector('[data-mf="' + k + '"]').value || "").trim();
+      if (!g("name")) { showToast("الاسم مينفعش يبقى فاضي", "error"); return; }
+      cur.list = cur.list.map((m) => m.id === id ? Object.assign({}, m, { name: g("name"), nameEn: g("nameEn"), fieldLabel: g("fieldLabel"), fieldLabelEn: g("fieldLabelEn") }) : m);
+      await writeMethods(cur.list, cur.sounds, "تم حفظ التعديل ✅"); return;
+    }
+    if (action === "delete") {
+      const m = cur.list.find((x) => x.id === id); if (!m) return;
+      if (!(await siteConfirm(`حذف طريقة الطلب «${m.name}»؟ (الأوردرات القديمة هتفضل زي ما هي)`, "نعم، احذف"))) return;
+      cur.list = cur.list.filter((x) => x.id !== id);
+      if (await writeMethods(cur.list, cur.sounds, "تم حذف الطريقة")) {
+        try { await db.collection("siteAssets").doc("osound_" + id).delete(); await db.collection("siteAssets").doc("oicon_" + id).delete(); } catch (er) {}
+      }
+    }
+  }
+  ["mBuiltinList", "mCustomList"].forEach((id) => { $(id).addEventListener("click", onMethodAction); $(id).addEventListener("change", onMethodAction); });
+  window.onOrderMethodsChanged = renderMethods;
+
+  // ================= الطلب السريع (العشوائية) — settings/quickOrder =================
+  let qDraft = null, qDirty = false, qBranch = null;
+  const qBranchData = {}; // branchId -> { products, addons, categories }
+  const qNewId = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 4);
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  function qMarkDirty(v) { qDirty = v; $("qDirty").classList.toggle("ow-hide", !v); }
+  function qEnsureDraft() { if (!qDraft) { qDraft = clone(getQuickSections()); qMarkDirty(false); } }
+  function qBranchesList() { return activeBranchesList(); }
+  function qRenderBranches() {
+    const list = qBranchesList();
+    if (!qBranch || !list.some((b) => b.id === qBranch)) qBranch = list[0] ? list[0].id : null;
+    $("qBranches").innerHTML = list.map((b) => `<label class="chk"><input type="radio" name="qBranchRadio" data-id="${esc(b.id)}" ${b.id === qBranch ? "checked" : ""}> ${esc(b.name)}</label>`).join("");
+  }
+  async function qLoadBranch(id) {
+    if (!id || qBranchData[id]) return;
+    try {
+      const snap = await db.collection("branches").doc(id).get();
+      const d = snap.exists ? snap.data() : {};
+      qBranchData[id] = { products: d.products || [], addons: d.addons || [], categories: d.categories || [] };
+    } catch (e) { console.error(e); qBranchData[id] = { products: [], addons: [], categories: [], failed: true }; showToast("تعذر تحميل منتجات الفرع", "error"); }
+  }
+  async function qOpenTab() {
+    qEnsureDraft(); qRenderBranches();
+    $("qSections").innerHTML = '<div class="ow-empty">جاري التحميل...</div>';
+    await qLoadBranch(qBranch);
+    qRender();
+  }
+  function qGroupSel(g) { if (!g.sel) g.sel = {}; if (!g.sel[qBranch]) g.sel[qBranch] = { p: [], a: [] }; return g.sel[qBranch]; }
+  function qGroupHtml(sec, g, gi) {
+    const bd = qBranchData[qBranch] || { products: [], addons: [], categories: [] };
+    const sel = (g.sel && g.sel[qBranch]) || { p: [], a: [] };
+    const catName = (id) => { const c = bd.categories.find((x) => x.id === id); return c ? c.name : ""; };
+    const prods = bd.products.map((p) => `<label class="q-item" data-name="${esc((p.name + " " + catName(p.category)).toLowerCase())}">
+        <input type="checkbox" data-qp="${esc(p.id)}" ${sel.p.indexOf(p.id) !== -1 ? "checked" : ""}> <span>${esc(p.name)}</span><small>${esc(catName(p.category))}${p.available === false ? " · مقفول" : ""}</small></label>`).join("");
+    const adds = bd.addons.map((a) => `<label class="q-item"><input type="checkbox" data-qa="${esc(a.id)}" ${sel.a.indexOf(a.id) !== -1 ? "checked" : ""}> <span>${esc(a.name)}</span><small>${esc(a.price)} ج.م</small></label>`).join("");
+    return `<div class="q-group" data-g="${esc(g.id)}">
+      <div class="ow-row" style="justify-content:space-between"><b>مجموعة ${gi + 1}</b>
+        ${sec.groups.length > 1 ? '<button class="ow-btn danger sm" data-q="delgroup">🗑️ حذف المجموعة</button>' : ""}</div>
+      <label class="chk" style="width:fit-content"><input type="checkbox" data-qf="random" ${g.random ? "checked" : ""}> 🎲 عشوائي</label>
+      ${g.random ? `<div class="q-num">
+          <div class="ow-field"><label>عدد المنتجات اللي يختارها</label><input type="number" min="1" max="20" data-qf="count" value="${esc(g.count || 1)}" /></div>
+          <div class="ow-field"><label>عدد الإضافات (لكل منتج)</label><input type="number" min="0" max="10" data-qf="addonCount" value="${esc(g.addonCount || 0)}" /></div></div>
+        <small style="color:var(--muted)">بيختار الأرقام دي عشوائي من اللي فتحته تحت.</small>`
+        : '<small style="color:var(--muted)">العشوائي مقفول: بيضيف <b>كل</b> المنتجات والإضافات اللي فتحتها تحت.</small>'}
+      <div class="ow-field"><label>اختيار تلقائي لحجم/اختيار المنتج (اختياري)</label><input data-qf="variantHint" value="${esc(g.variantHint || "")}" placeholder="مثال: كبير|large" /><small>لو المنتج فيه اختيارات (زي الحجم) بيختار اللي اسمه فيه الكلمة دي، وإلا أول اختيار.</small></div>
+      <p class="q-sub">المنتجات المفتوحة (${sel.p.length})</p>
+      <input class="cafe-input" data-qsearch placeholder="🔎 دوّر على منتج..." />
+      <div class="ow-row"><button class="ow-btn sec sm" data-q="selall">تحديد الظاهر</button><button class="ow-btn sec sm" data-q="selnone">إلغاء الكل</button></div>
+      <div class="q-list">${prods || '<div class="ow-empty">مفيش منتجات في الفرع ده.</div>'}</div>
+      <p class="q-sub">الإضافات المفتوحة (${sel.a.length})</p>
+      <div class="q-list" style="max-height:150px">${adds || '<div class="ow-empty">مفيش إضافات في الفرع ده.</div>'}</div>
+      <details><summary style="cursor:pointer;font-weight:800;font-size:.84rem">⚙️ قاعدة تلقائية (لو مفيش منتجات مفتوحة للفرع)</summary>
+        <div class="q-num" style="margin-top:8px">
+          <div class="ow-field"><label>اسم القسم يحتوي</label><input data-qf="autoCategory" value="${esc(g.autoCategory || "")}" placeholder="ميلاد|birthday" /></div>
+          <div class="ow-field"><label>اسم/وصف المنتج يحتوي</label><input data-qf="autoText" value="${esc(g.autoText || "")}" placeholder="برجر+جبنة" /></div></div>
+        <small style="color:var(--muted)">استخدم <b>|</b> بين البدائل و<b>+</b> لشرطين مع بعض.</small></details>
+    </div>`;
+  }
+  function qRender() {
+    qEnsureDraft();
+    if (!qBranchesList().length) { $("qSections").innerHTML = '<div class="ow-empty">مفيش فروع.</div>'; return; }
+    $("qSections").innerHTML = qDraft.length ? qDraft.map((sec, si) => `
+      <div class="q-sec ${sec.hidden ? "is-hidden" : ""}" data-sec="${esc(sec.id)}">
+        <div class="q-sec-head">
+          <input class="cafe-input" data-qs="emoji" value="${esc(sec.emoji || "")}" maxlength="4" style="text-align:center;font-size:1.3rem" />
+          <input class="cafe-input" data-qs="name" value="${esc(sec.name)}" maxlength="40" placeholder="اسم القسم" />
+          <input class="cafe-input" data-qs="nameEn" dir="ltr" value="${esc(sec.nameEn || "")}" maxlength="40" placeholder="English" />
+        </div>
+        <div class="ow-row" style="margin-top:10px">
+          <span class="br-chip core">${sec.kind === "last" ? "آخر أوردر للعميل" : sec.groups.length + " مجموعة"}</span>
+          <button class="ow-btn sec sm" data-q="up" ${si === 0 ? "disabled" : ""}>⬆️</button>
+          <button class="ow-btn sec sm" data-q="down" ${si === qDraft.length - 1 ? "disabled" : ""}>⬇️</button>
+          <button class="ow-btn sec sm" data-q="hide">${sec.hidden ? "👁️ إظهار" : "🙈 إخفاء"}</button>
+          <button class="ow-btn danger sm" data-q="delsec">🗑️ حذف القسم</button>
+        </div>
+        ${sec.kind === "last" ? '<p class="sub" style="margin:10px 0 0">بيفتكر آخر أوردر العميل طلبه ويضيفه للسلة ويفتحها مباشرة. مفيش إعدادات هنا.</p>'
+          : sec.groups.map((g, gi) => qGroupHtml(sec, g, gi)).join("") + '<div class="ow-row" style="margin-top:10px"><button class="ow-btn sec sm" data-q="addgroup">＋ مجموعة جديدة</button></div>'}
+      </div>`).join("") : '<div class="ow-empty">مفيش أقسام. أضف قسم جديد.</div>';
+  }
+  function qFind(el) {
+    const secEl = el.closest("[data-sec]"); if (!secEl) return {};
+    const sec = qDraft.find((s) => s.id === secEl.dataset.sec);
+    const gEl = el.closest("[data-g]");
+    const g = sec && gEl ? sec.groups.find((x) => x.id === gEl.dataset.g) : null;
+    return { sec: sec, g: g, secEl: secEl, gEl: gEl };
+  }
+  $("qBranches").addEventListener("change", async (e) => {
+    const id = e.target.dataset.id; if (!id) return;
+    qBranch = id; $("qSections").innerHTML = '<div class="ow-empty">جاري التحميل...</div>';
+    await qLoadBranch(id); qRender();
+  });
+  $("qSections").addEventListener("input", (e) => {
+    const t = e.target;
+    if (t.matches("[data-qsearch]")) {
+      const q = t.value.trim().toLowerCase();
+      t.closest("[data-g]").querySelectorAll(".q-item[data-name]").forEach((it) => { it.style.display = !q || it.dataset.name.indexOf(q) !== -1 ? "" : "none"; });
+      return;
+    }
+    const { sec, g } = qFind(t); if (!sec) return;
+    if (t.dataset.qs) { sec[t.dataset.qs] = t.value; qMarkDirty(true); }
+    else if (t.dataset.qf && g && t.dataset.qf !== "random") {
+      const k = t.dataset.qf;
+      g[k] = (k === "count" || k === "addonCount") ? Math.max(k === "count" ? 1 : 0, Math.round(Number(t.value) || 0)) : t.value;
+      qMarkDirty(true);
+    }
+  });
+  $("qSections").addEventListener("change", (e) => {
+    const t = e.target; const { sec, g } = qFind(t); if (!sec || !g) return;
+    if (t.dataset.qf === "random") { g.random = t.checked; qMarkDirty(true); qRender(); return; }
+    if (t.dataset.qp !== undefined || t.dataset.qa !== undefined) {
+      const s = qGroupSel(g), key = t.dataset.qp !== undefined ? "p" : "a", id = t.dataset.qp !== undefined ? t.dataset.qp : t.dataset.qa;
+      const i = s[key].indexOf(id);
+      if (t.checked && i === -1) s[key].push(id); else if (!t.checked && i !== -1) s[key].splice(i, 1);
+      qMarkDirty(true);
+      const lab = t.closest(".q-group").querySelectorAll(".q-sub");
+      if (lab[0]) lab[0].textContent = "المنتجات المفتوحة (" + s.p.length + ")";
+      if (lab[1]) lab[1].textContent = "الإضافات المفتوحة (" + s.a.length + ")";
+    }
+  });
+  $("qSections").addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-q]"); if (!b) return;
+    const { sec, g, gEl } = qFind(b); if (!sec) return;
+    const a = b.dataset.q, i = qDraft.indexOf(sec);
+    if (a === "up" && i > 0) { qDraft.splice(i - 1, 0, qDraft.splice(i, 1)[0]); }
+    else if (a === "down" && i < qDraft.length - 1) { qDraft.splice(i + 1, 0, qDraft.splice(i, 1)[0]); }
+    else if (a === "hide") sec.hidden = !sec.hidden;
+    else if (a === "delsec") { if (!(await siteConfirm(`حذف قسم «${sec.name}»؟`, "نعم، احذف"))) return; qDraft.splice(i, 1); }
+    else if (a === "addgroup") sec.groups.push({ id: qNewId("g"), random: false, count: 1, addonCount: 0, variantHint: "", autoCategory: "", autoText: "", sel: {} });
+    else if (a === "delgroup" && g) sec.groups = sec.groups.filter((x) => x !== g);
+    else if ((a === "selall" || a === "selnone") && g && gEl) {
+      const s = qGroupSel(g);
+      if (a === "selnone") s.p = [];
+      else gEl.querySelectorAll(".q-item[data-name]").forEach((it) => { if (it.style.display === "none") return; const id = it.querySelector("[data-qp]").dataset.qp; if (s.p.indexOf(id) === -1) s.p.push(id); });
+    }
+    else return;
+    qMarkDirty(true); qRender();
+  });
+  $("qAddSecBtn").addEventListener("click", () => {
+    qEnsureDraft();
+    const name = $("qNewName").value.trim();
+    if (!name) { showToast("اكتب اسم القسم", "error"); return; }
+    if (qDraft.some((s) => s.name.trim() === name)) { showToast("الاسم ده موجود قبل كده", "error"); return; }
+    qDraft.push({ id: qNewId("qs_"), name: name, nameEn: $("qNewNameEn").value.trim(), emoji: $("qNewEmoji").value.trim() || "🎲", kind: "groups",
+      groups: [{ id: "g1", random: false, count: 1, addonCount: 0, variantHint: "", autoCategory: "", autoText: "", sel: {} }] });
+    $("qNewName").value = ""; $("qNewNameEn").value = ""; $("qNewEmoji").value = "";
+    qMarkDirty(true); qRender();
+    showToast("اتضاف القسم — افتح المنتجات واضغط حفظ", "success");
+  });
+  $("qSaveBtn").addEventListener("click", async () => {
+    qEnsureDraft();
+    if (qDraft.some((s) => !String(s.name || "").trim())) { showToast("في قسم من غير اسم", "error"); return; }
+    const btn = $("qSaveBtn"); btn.disabled = true;
+    try {
+      await db.collection("settings").doc("quickOrder").set({ sections: clone(qDraft), updatedAt: Date.now() });
+      SiteConfig.quick = { sections: clone(qDraft), saved: true };
+      qMarkDirty(false); showToast("تم حفظ الطلب السريع ✅", "success");
+    } catch (e) { console.error(e); showToast(e.code === "permission-denied" ? "مفيش صلاحية — راجع قواعد Firestore (settings)" : "حصل خطأ أثناء الحفظ", "error", 5000); }
+    finally { btn.disabled = false; }
+  });
+  $("qResetBtn").addEventListener("click", async () => {
+    if (!(await siteConfirm("الرجوع للأقسام الافتراضية؟ (اختيارات المنتجات الحالية هتتمسح من الشاشة، ومش هتتحفظ غير لما تدوس حفظ)", "نعم، رجّع"))) return;
+    qDraft = clone(defaultQuickSections()); qMarkDirty(true); qRender();
+  });
+
+  // ---------------- تشغيل ----------------
+  function renderAll() {
+    if (!signedIn) return;
+    renderBranches();
+    renderName();
+    renderColor();
+    renderThemes();
+    renderSchedule();
+    renderHero();
+    renderAbout();
+    renderOrdersCfg();
+    renderMethods();
+    if (!$("tab-categories").classList.contains("ow-hide")) renderCatBranches();
+  }
+  fillSelects();
+  window.onSiteConfigApplied = renderAll;
+})();
+</script>
+</body>
+</html>
